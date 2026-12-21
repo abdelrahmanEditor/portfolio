@@ -13,19 +13,21 @@ main,header,footer{width:min(1440px,95vw);margin:auto;padding:16px 24px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-radius:14px;background:#120d2bc2;border:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:12px;z-index:20}
 nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
 nav b::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--t))}
-nav a{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font-size:.88rem;transition:.25s}
-nav a:hover{border-color:var(--t);color:var(--t)}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font:inherit;font-size:.86rem;transition:.25s;background:transparent;color:inherit;cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--t);color:var(--t)}
 a{color:inherit;text-decoration:none}
 
-.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;padding:34px 0 18px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;padding:30px 0 16px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#7c5cff22;border:1px solid #7c5cff66;color:var(--t);font-weight:500;font-size:.86rem;margin-bottom:12px}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 10px var(--t)}
 h1{font-size:clamp(2.1rem,4.9vw,3.9rem);font-weight:800;line-height:1.2;max-width:17ch;background:linear-gradient(135deg,#fff 25%,#dcd2ff 65%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
 p{color:var(--mute);max-width:64ch;margin-top:10px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--p),#ff7a59);color:#170511;font-weight:800;padding:10px 22px;border-radius:10px;transition:.25s;box-shadow:0 10px 26px #ff4d8d33}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--p),#ff7a59);color:#170511;font-weight:800;padding:10px 22px;border-radius:10px;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 26px #ff4d8d33;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn.alt{background:linear-gradient(135deg,var(--t),#6ef3e8);color:#041a18;box-shadow:0 10px 26px #19d3c533}
+.btn.ghost{background:#ffffff12;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 
 .hero-card{background:linear-gradient(160deg,#1d1546cc,#0e0a24d9);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);display:grid;gap:14px;box-shadow:0 20px 50px #00000055}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -48,36 +50,56 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .services li:nth-child(2n){border-inline-start-color:var(--p)}.services li:nth-child(3n){border-inline-start-color:var(--t)}
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
 
-.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:14px 6px;background:linear-gradient(90deg,#070414 0%,transparent 5%,transparent 95%,#070414 100%)}
+.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:12px 2px;mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%)}
 .pan-track{display:flex;gap:16px;will-change:transform;width:max-content;touch-action:pan-y}
-.card{flex:0 0 clamp(275px,24vw,345px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;transition:transform .2s ease-out,box-shadow .25s,border-color .25s;backdrop-filter:blur(8px)}
-.card:hover{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 16px 36px #7c5cff88;z-index:2}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px at var(--x,50%) var(--y,50%),#ffffff36,transparent 70%)}
+.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;transition:transform .2s ease-out,box-shadow .25s,border-color .25s;backdrop-filter:blur(8px)}
+.card:hover{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 18px 40px #7c5cff77;z-index:2}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
 .th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--v),var(--p));display:grid;place-items:center;overflow:hidden}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .th img{transform:scale(1.1)}
-.th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
-.card:hover .th span{transform:scale(1.14);background:var(--p);color:#170511;border-color:transparent}
-.card b{display:block;padding:11px 14px;font-weight:500;font-size:.93rem}
+.card:hover .th img{transform:scale(1.08)}
+.th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
+.card:hover .th span{transform:scale(1.12);background:var(--p);color:#170511;border-color:transparent}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px}
+.card b{font-weight:600;font-size:.93rem;line-height:1.45}
+.card em{font-style:normal;font-size:.74rem;padding:3px 8px;border-radius:999px;background:#ffffff14;color:var(--t);flex:none}
 
 .bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
 .hint{font-size:.83rem;color:var(--mute);margin:0}
-.meter{flex:0 0 min(220px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
-.meter i{display:block;height:100%;width:25%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
+.meter{flex:0 0 min(240px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
+.meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
+
+.reels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.reel-card{background:linear-gradient(165deg,#1d1447b8,#0d0824d9);border:1px solid var(--line);border-radius:16px;padding:16px;aspect-ratio:9/14;max-height:310px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;cursor:pointer;transition:.25s;text-align:start;color:inherit;font:inherit}
+.reel-card::before{content:"";position:absolute;inset:-30% -20% auto;height:65%;background:radial-gradient(circle,#7c5cff3a,transparent 70%);pointer-events:none}
+.reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;transition:transform .5s,opacity .3s}
+.reel-card:hover img{transform:scale(1.06);opacity:.55}
+.reel-card>*{position:relative;z-index:1}
+.reel-card:hover{border-color:var(--p);transform:translateY(-3px);box-shadow:0 16px 36px #ff4d8d26}
+.reel-tag{font-size:.76rem;color:var(--t);border:1px solid #19d3c555;background:#09051acc;padding:3px 9px;border-radius:999px;width:fit-content}
+.reel-card strong{font-size:1rem;font-weight:700;display:block;text-shadow:0 2px 12px #000}
+.reel-card span{font-size:.84rem;color:#e5deff;text-shadow:0 2px 12px #000}
 
 .soon{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px}
-.soon div{border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);transition:.25s;font-size:.92rem;position:relative;overflow:hidden}
-.soon div::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#7c5cff2b,transparent 70%);pointer-events:none}
+.soon div{border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);transition:.25s;font-size:.92rem;aspect-ratio:16/9;max-height:175px}
 .soon div:hover{border-color:var(--t);color:var(--ink);transform:translateY(-2px)}
-.reels div{aspect-ratio:9/16;max-height:230px}.pod div{aspect-ratio:16/9;max-height:185px}
+
+.studio-panel{margin-top:34px;background:linear-gradient(160deg,#18113dd9,#0c0722eb);border:1px solid var(--line);border-radius:18px;padding:20px;display:none;gap:14px}
+.studio-panel.open{display:grid}
+.studio-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.studio-form input,.studio-form select,.studio-form textarea{width:100%;background:#0a061c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;font-size:.9rem}
+.studio-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.studio-status{font-size:.84rem;color:var(--t)}
 
 dialog{margin:auto;width:min(920px,94vw);background:#070414;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+dialog.is-short{width:min(430px,92vw)}
+dialog.is-short iframe{aspect-ratio:9/16;max-height:78vh}
 dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 dialog button{width:100%;padding:12px;font:inherit;font-weight:500;background:#181238;color:var(--ink);border:0;border-top:1px solid var(--line);cursor:pointer}
 dialog button:hover{background:#251c54}
-a:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 
 footer{text-align:center;padding-block:40px;margin-top:24px;border-top:1px solid var(--line)}
 footer h2{justify-content:center;margin-top:0}
@@ -86,13 +108,19 @@ footer .btn{margin-inline:6px}
 #space{inset:0;width:100%;height:100%;z-index:-1}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
 @media(max-width:960px){.hero{grid-template-columns:1fr}}
-@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:78vw}.soon{grid-template-columns:1fr}}
+@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.soon{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.head{animation:none;left:40%}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
-  <nav><b>عبدالرحمن</b><a href="#contact">تواصل معايا</a></nav>
+  <nav>
+    <b>عبدالرحمن</b>
+    <div class="nav-actions">
+      <button type="button" id="toggleStudio">+ إضافة فيديو</button>
+      <a href="#contact">تواصل معايا</a>
+    </div>
+  </nav>
   <div class="hero">
     <div>
       <div class="badge">مونتير فيديو وموشن جرافيك</div>
@@ -139,10 +167,34 @@ footer .btn{margin-inline:6px}
     <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
   </div>
 
-  <h2>ريلز</h2>
-  <div class="soon reels"><div>قريبًا</div><div>قريبًا</div><div>قريبًا</div></div>
+  <h2>ريلز وشورتس</h2>
+  <div class="reels-grid" id="reels"></div>
+
   <h2>بودكاست</h2>
-  <div class="soon pod"><div>قريبًا</div><div>قريبًا</div><div>قريبًا</div></div>
+  <div class="soon"><div>قريبًا</div><div>قريبًا</div><div>قريبًا</div></div>
+
+  <section class="studio-panel" id="studio" aria-label="إدارة الفيديوهات">
+    <div>
+      <h2 style="margin:0 0 6px">إضافة فيديو سريع</h2>
+      <p style="margin:0">حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.</p>
+    </div>
+    <form class="studio-form" id="addForm">
+      <select id="kind" aria-label="نوع الفيديو">
+        <option value="long">فيديو طويل (YouTube)</option>
+        <option value="short">ريلز / شورتس (9:16)</option>
+      </select>
+      <input id="ytInput" type="text" placeholder="رابط يوتيوب أو ID" required>
+      <input id="titleInput" type="text" placeholder="عنوان الفيديو" required>
+      <input id="tagInput" type="text" placeholder="تصنيف أو ملاحظة (مثال: مونتاج سريع)">
+      <button class="btn alt" type="submit">إضافة وحفظ</button>
+    </form>
+    <div class="studio-actions">
+      <button class="btn ghost" type="button" id="copyJson">نسخ JSON للتثبيت</button>
+      <button class="btn ghost" type="button" id="resetData">استرجاع الافتراضي</button>
+      <span class="studio-status" id="studioStatus"></span>
+    </div>
+    <textarea id="jsonOut" rows="4" readonly placeholder="هيظهر هنا JSON الجاهز للنسخ..."></textarea>
+  </section>
 </main>
 <footer id="contact">
   <h2>عندك فيديو محتاج مونتاج؟</h2>
@@ -152,29 +204,135 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const videos=[
- ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026'],
- ['_pcvqvpJU4g','أفضل موبايلات 2026'],
- ['G0j8ztRTxdQ','iPhone 17 Pro Max ضد S26 Ultra'],
- ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك'],
- ['I-20HZDdsRM','درس للشيخ أمجد سمير']
+const STORAGE_KEY='abdo_portfolio_v1';
+const defaultVideos=[
+ ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
+ ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية'],
+ ['G0j8ztRTxdQ','iPhone 17 Pro Max ضد S26 Ultra','مقارنة'],
+ ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','وثائقي'],
+ ['I-20HZDdsRM','درس للشيخ أمجد سمير','مونتاج']
 ];
-const stage=document.getElementById('stage'),yt=document.getElementById('yt'),meterBar=document.getElementById('meterBar'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
+const defaultReels=[
+ {id:'ct_P3wsMxHQ',title:'How to Edit VIRAL Instagram Short Form Videos!',note:'Before / After & Motion'},
+ {id:'0uTt9NOYsR0',title:'كرياتين',note:'مونتاج سريع ونصوص'},
+ {id:'PQHfwmNhtN0',title:'yahoo',note:'قصة وتسويق'},
+ {id:'aK-dBlnhwNs',title:'abdelrahman',note:'إيقاع سريع ومؤثرات'},
+ {id:'tBplptdPtm0',title:'saudia sport',note:'مونتاج رياضي وديناميكي'},
+ {id:'KAI-azp9XtY',title:'pepsi',note:'ستوري تيلينج وتسويق'},
+ {id:'QIBih8BbMNs',title:'ظهور مذنب هالي في روما',note:'تاريخي وبصري'},
+ {id:'YKeYPGjFaw0',title:'Insane Car Racing Speed Ramp Edit',note:'Speed Ramp & VFX'}
+];
 
-videos.forEach(([id,title])=>{
-  const btn=document.createElement('button');
-  btn.type='button';btn.className='card';
-  btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><b>${title}</b>`;
-  btn.onclick=()=>{
-    player.innerHTML=location.protocol.startsWith('http')
-      ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay;fullscreen;encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${title}"></iframe>`
-      :'<p style="padding:48px 24px;text-align:center;margin:auto">الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.</p>';
-    dlg.showModal();
-  };
-  yt.append(btn);
-});
+function loadData(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(saved&&Array.isArray(saved.videos)&&Array.isArray(saved.reels))return saved;
+  }catch(_){}
+  return {videos:[...defaultVideos],reels:[...defaultReels]};
+}
+let state=loadData();
+
+const stage=document.getElementById('stage'),yt=document.getElementById('yt'),reelsEl=document.getElementById('reels'),meterBar=document.getElementById('meterBar'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
+const studio=document.getElementById('studio'),jsonOut=document.getElementById('jsonOut'),studioStatus=document.getElementById('studioStatus');
+
+function extractId(raw){
+  const s=String(raw||'').trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
+  const m=s.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m?m[1]:'';
+}
+
+function openVideo(id,title,isShort=false){
+  dlg.classList.toggle('is-short',isShort);
+  player.innerHTML=location.protocol.startsWith('http')
+    ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay;fullscreen;encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${title}"></iframe>`
+    :'<p style="padding:48px 24px;text-align:center;margin:auto">الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.</p>';
+  dlg.showModal();
+}
+
+function bindCardTilt(){
+  document.querySelectorAll('.card').forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverCard=true});
+    el.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse')return;
+      const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%');
+      el.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg) scale(1.03)`;
+    });
+    el.addEventListener('pointerleave',()=>{hoverCard=false;el.style.transform=''});
+  });
+}
+
+function render(){
+  yt.innerHTML='';
+  state.videos.forEach(([id,title,tag])=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='card';
+    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag||'فيديو'}</em></div>`;
+    btn.onclick=()=>openVideo(id,title,false);
+    yt.append(btn);
+  });
+
+  reelsEl.innerHTML='';
+  state.reels.forEach((r,idx)=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='reel-card';
+    const num=String(idx+1).padStart(2,'0');
+    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${r.title}" loading="lazy" onerror="this.remove()"><div class="reel-tag">REEL #${num}</div><div><strong>${r.title}</strong><span>${r.note||'Shorts'}</span></div>`;
+    btn.onclick=()=>openVideo(r.id,r.title,true);
+    reelsEl.append(btn);
+  });
+
+  jsonOut.value=JSON.stringify(state,null,2);
+  bindCardTilt();
+}
+
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}
+  render();
+}
+
+document.getElementById('toggleStudio').onclick=()=>{
+  studio.classList.toggle('open');
+  if(studio.classList.contains('open'))studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+
+document.getElementById('addForm').onsubmit=e=>{
+  e.preventDefault();
+  const kind=document.getElementById('kind').value;
+  const id=extractId(document.getElementById('ytInput').value);
+  const title=document.getElementById('titleInput').value.trim();
+  const tag=document.getElementById('tagInput').value.trim();
+  if(!id){studioStatus.textContent='تأكد من رابط يوتيوب أو الـ ID (11 حرف).';return;}
+  if(kind==='short'){
+    state.reels.unshift({id,title,note:tag||'Shorts'});
+  }else{
+    state.videos.unshift([id,title,tag||'مونتاج']);
+  }
+  save();
+  e.target.reset();
+  studioStatus.textContent='تمت الإضافة وحفظها على المتصفح.';
+};
+
+document.getElementById('copyJson').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(jsonOut.value);
+    studioStatus.textContent='تم نسخ JSON بنجاح.';
+  }catch(_){
+    jsonOut.select();document.execCommand('copy');
+    studioStatus.textContent='تم تحديد/نسخ JSON.';
+  }
+};
+
+document.getElementById('resetData').onclick=()=>{
+  localStorage.removeItem(STORAGE_KEY);
+  state={videos:[...defaultVideos],reels:[...defaultReels]};
+  render();
+  studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
+};
+
 document.getElementById('close').onclick=()=>dlg.close();
-dlg.onclose=()=>player.innerHTML='';
+dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short')};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let targetRatio=.5,currentRatio=.5,hoverCard=false,dragging=false,dragStartX=0,dragStartRatio=.5;
@@ -184,7 +342,6 @@ function updatePan(){
   const maxOffset=Math.max(0,yt.scrollWidth-stage.clientWidth);
   if(maxOffset===0){yt.style.transform='translate3d(0,0,0)';return}
   currentRatio+=(targetRatio-currentRatio)*.09;
-  // نسبة 0 = أقصى اليسار، نسبة 1 = أقصى اليمين (مضبوطة على RTL بدون عكس)
   const offset=(.5-currentRatio)*2*maxOffset;
   yt.style.transform=`translate3d(${offset.toFixed(1)}px,0,0)`;
   const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
@@ -209,17 +366,8 @@ stage.addEventListener('pointermove',e=>{
 stage.addEventListener('pointerup',()=>dragging=false);
 stage.addEventListener('pointercancel',()=>dragging=false);
 
-document.querySelectorAll('.card').forEach(el=>{
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverCard=true});
-  el.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse')return;
-    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%');
-    el.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg) scale(1.04)`;
-  });
-  el.addEventListener('pointerleave',()=>{hoverCard=false;el.style.transform=''});
-});
 addEventListener('resize',()=>{if(still)updatePan()});
+render();
 updatePan();
 
 const cv=document.createElement('canvas'),neb=document.createElement('div');
