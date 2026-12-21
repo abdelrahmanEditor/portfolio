@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BODA | Video Editor & Creative Content Creator</title>
+<title> عبدالرحمن  | Video Editor & Creative Content Creator</title>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
@@ -60,6 +60,14 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
   72%{transform:translateY(-4px) scale(1.055)}
   100%{transform:translateY(-7px) scale(1.07)}
 }
+@keyframes frameSweep{
+  0%{transform:translateY(-120%)}
+  100%{transform:translateY(260%)}
+}
+@keyframes borderPulse{
+  0%,100%{opacity:.65}
+  50%{opacity:1}
+}
 
 .services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .services li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;border-inline-start:4px solid var(--v);backdrop-filter:blur(8px);transition:.25s;font-size:.93rem}
@@ -82,13 +90,31 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 
 .pan-track{display:flex;gap:18px;width:max-content;padding-inline-end:12px}
 .card{scroll-snap-align:start;flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
-.card:hover{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.card:hover,.card:focus-visible{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
+
+/* الفريم المتحرك على عرض الفيديوهات */
+.vid-frame{position:absolute;inset:7px;border-radius:12px;pointer-events:none;z-index:3;opacity:0;transform:scale(1.04);transition:opacity .28s ease,transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.card:hover .vid-frame,.card:focus-visible .vid-frame,
+.reel-slide:hover .vid-frame,.reel-slide:focus-visible .vid-frame,
+.pod-card:hover .vid-frame,.pod-card:focus-visible .vid-frame{opacity:1;transform:scale(1)}
+.vid-frame::before{content:"";position:absolute;inset:0;border-radius:12px;background:
+  linear-gradient(90deg,var(--t) 16px,transparent 0) 0 0/100% 2px no-repeat,
+  linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 0/100% 2px no-repeat,
+  linear-gradient(90deg,var(--t) 16px,transparent 0) 0 100%/100% 2px no-repeat,
+  linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 100%/100% 2px no-repeat,
+  linear-gradient(180deg,var(--t) 16px,transparent 0) 0 0/2px 100% no-repeat,
+  linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 0 0/2px 100% no-repeat,
+  linear-gradient(180deg,var(--t) 16px,transparent 0) 100% 0/2px 100% no-repeat,
+  linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 100% 0/2px 100% no-repeat;
+  animation:borderPulse 1.6s ease-in-out infinite}
+.vid-frame::after{content:"";position:absolute;inset-inline:0;height:28%;background:linear-gradient(180deg,transparent,rgba(25,211,197,.22),transparent);animation:frameSweep 2.1s linear infinite}
+
 .th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--v),var(--p));display:grid;place-items:center;overflow:hidden}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .card:hover .th img{transform:scale(1.1)}
-.th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
+.th span{position:relative;z-index:4;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
 .card:hover .th span{transform:scale(1.14);background:var(--p);color:#170511;border-color:transparent}
 .card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px}
 .card b{font-weight:600;font-size:.93rem;line-height:1.45}
@@ -118,7 +144,8 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
 .reel-slide>*{position:relative;z-index:1}
-.reel-slide:hover{opacity:1;border-color:var(--p);box-shadow:0 22px 44px #ff4d8d3b;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.reel-slide .vid-frame{z-index:2}
+.reel-slide:hover,.reel-slide:focus-visible{opacity:1;border-color:var(--p);box-shadow:0 22px 44px #ff4d8d3b;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .reel-slide:hover img{transform:scale(1.09);opacity:.66}
 .reel-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .reel-tag{font-size:.73rem;color:var(--t);border:1px solid #19d3c566;background:#09051acc;padding:3px 9px;border-radius:999px}
@@ -127,8 +154,8 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .reel-slide span{font-size:.8rem;color:#dcd4ff;display:block;margin-top:4px}
 
 .pod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-top:8px}
-.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:grid}
-.pod-card:hover{border-color:var(--t);box-shadow:0 20px 42px #19d3c533;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:grid;position:relative}
+.pod-card:hover,.pod-card:focus-visible{border-color:var(--t);box-shadow:0 20px 42px #19d3c533;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .pod-card .th span{background:#19d3c5d9;color:#051817;border-color:transparent}
 .soon-box{border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);min-height:180px;font-size:.92rem}
 
@@ -185,7 +212,7 @@ footer .btn{margin-inline:6px}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
 @media(max-width:960px){.hero{grid-template-columns:1fr}}
 @media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.reel-slide{flex-basis:66vw}.rail-arrow{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){.head,.orbit-ring,.eq-bars i{animation:none}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.head,.orbit-ring,.eq-bars i,.vid-frame::before,.vid-frame::after{animation:none}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
 
 .scroll-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:50;pointer-events:none;background:transparent}
 .scroll-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--t),var(--v),var(--p),var(--a));box-shadow:0 0 14px #7c5cffaa;transition:width .08s linear}
@@ -545,7 +572,7 @@ function render(){
   state.videos.forEach(([id,title,tag])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
     const img=btn.querySelector('img');
     if(img)img.addEventListener('load',()=>requestAnimationFrame(updateYtUI),{once:true});
     btn.onclick=()=>openVideo(id,title,false);
@@ -557,7 +584,7 @@ function render(){
     const btn=document.createElement('button');
     btn.type='button';btn.className='reel-slide';
     const num=String(idx+1).padStart(2,'0');
-    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
+    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
     btn.onclick=()=>openVideo(r.id,r.title,true);
     reelsEl.append(btn);
   });
@@ -567,7 +594,7 @@ function render(){
   podsToShow.forEach(([id,title,tag])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='pod-card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
     btn.onclick=()=>openVideo(id,title,false);
     podEl.append(btn);
   });
