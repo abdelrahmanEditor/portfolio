@@ -73,14 +73,15 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .rail-arrow.prev{right:10px}
 .rail-arrow.next{left:10px}
 
-.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:22px 12px;transition:mask-image .25s,-webkit-mask-image .25s}
+.pan-stage{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;border-radius:18px;padding:22px 12px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
+.pan-stage::-webkit-scrollbar{height:6px}
+.pan-stage::-webkit-scrollbar-thumb{background:#7c5cff66;border-radius:999px}
 .pan-stage.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%)}
 .pan-stage.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 100%)}
 .pan-stage.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 96%,transparent 100%)}
 
-.pan-track{display:flex;gap:18px;will-change:transform;width:max-content;padding-inline-end:44px;touch-action:pan-y;cursor:grab;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.pan-track.dragging{cursor:grabbing;transition:none}
-.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
+.pan-track{display:flex;gap:18px;width:max-content;padding-inline-end:12px}
+.card{scroll-snap-align:start;flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
 .card:hover{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
@@ -103,7 +104,7 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .view-all-btn:hover{border-color:var(--t);color:var(--t);transform:translateY(-2px)}
 
 .is-expanded-grid .pan-stage{overflow:visible;mask-image:none;-webkit-mask-image:none}
-.is-expanded-grid .pan-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));width:100%;padding-inline-end:0;transform:none!important;cursor:default;transition:none}
+.is-expanded-grid .pan-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));width:100%;padding-inline-end:0}
 .is-expanded-grid .rail-arrow,.is-expanded-grid .bar-wrap{display:none}
 
 .reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
@@ -283,7 +284,7 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v12';
+const STORAGE_KEY='abdo_portfolio_v13';
 const STUDIO_KEY='BODA2026';
 const BG_VOLUME=0.15;
 const defaultVideos=[
@@ -398,9 +399,7 @@ function extractId(raw){
   return m?m[1]:'';
 }
 
-let didDrag=false;
 function openVideo(id,title,isShort=false){
-  if(didDrag){didDrag=false;return;}
   muteMusicForVideo();
   dlg.classList.toggle('is-short',isShort);
   player.innerHTML=location.protocol.startsWith('http')
@@ -478,13 +477,13 @@ ytAllBtn.onclick=()=>{
   ytExpanded=!ytExpanded;
   ytSection.classList.toggle('is-expanded-grid',ytExpanded);
   ytAllBtn.textContent=ytExpanded?'عرض كشريط متحرك':'عرض الكل';
-  if(!ytExpanded)updateYtUI();
+  if(!ytExpanded)requestAnimationFrame(updateYtUI);
 };
 reelsAllBtn.onclick=()=>{
   reelsExpanded=!reelsExpanded;
   reelsSection.classList.toggle('is-expanded-grid',reelsExpanded);
   reelsAllBtn.textContent=reelsExpanded?'عرض كشريط متحرك':'عرض كل الريلز';
-  if(!reelsExpanded)updateReelsUI();
+  if(!reelsExpanded)requestAnimationFrame(updateReelsUI);
 };
 podAllBtn.onclick=()=>{podExpanded=!podExpanded;render()};
 
@@ -526,27 +525,17 @@ document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');restoreMusicAfterVideo();};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let ytOffset=0,dragging=false,dragStartX=0,dragStartOffset=0;
-function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function getYtMax(){
-  return Math.max(0,yt.scrollWidth-stage.clientWidth+32);
-}
-
 function updateYtUI(){
   if(ytExpanded)return;
-  const max=getYtMax();
-  ytOffset=clamp(ytOffset,-max,0);
-  yt.style.transform=`translate3d(${ytOffset.toFixed(1)}px,0,0)`;
-  const last=yt.lastElementChild;
-  const stageRect=stage.getBoundingClientRect();
-  const lastRect=last?last.getBoundingClientRect():stageRect;
-  const hasOverflow=max>0;
-  const atStart=ytOffset>=-2;
-  const atEnd=!hasOverflow||(lastRect.left>=stageRect.left+6&&ytOffset<=-max*0.75);
+  const max=Math.max(0,stage.scrollWidth-stage.clientWidth);
+  const cur=Math.abs(stage.scrollLeft);
+  const hasOverflow=max>6;
+  const atStart=cur<=6;
+  const atEnd=!hasOverflow||cur>=max-6;
   ytPrev.classList.toggle('is-hidden',!hasOverflow||atStart);
   ytNext.classList.toggle('is-hidden',!hasOverflow||atEnd);
   applyFade(stage,atStart,atEnd,hasOverflow);
-  const ratio=max===0?0:Math.abs(ytOffset)/max;
+  const ratio=max===0?0:Math.min(1,cur/max);
   const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
   meterBar.style.transform=`translateX(${(-ratio*meterMax).toFixed(1)}px)`;
 }
@@ -555,32 +544,20 @@ function updateReelsUI(){
   if(reelsExpanded)return;
   const max=Math.max(0,reelsEl.scrollWidth-reelsEl.clientWidth);
   const cur=Math.abs(reelsEl.scrollLeft);
-  const hasOverflow=max>4;
-  const atStart=cur<=4;
-  const atEnd=!hasOverflow||cur>=max-4;
+  const hasOverflow=max>6;
+  const atStart=cur<=6;
+  const atEnd=!hasOverflow||cur>=max-6;
   reelsPrev.classList.toggle('is-hidden',!hasOverflow||atStart);
   reelsNext.classList.toggle('is-hidden',!hasOverflow||atEnd);
   applyFade(reelsEl,atStart,atEnd,hasOverflow);
 }
 
-ytPrev.onclick=()=>{ytOffset=clamp(ytOffset+420,-getYtMax(),0);updateYtUI()};
-ytNext.onclick=()=>{ytOffset=clamp(ytOffset-420,-getYtMax(),0);updateYtUI()};
-reelsPrev.onclick=()=>{reelsEl.scrollBy({left:340,behavior:'smooth'})};
-reelsNext.onclick=()=>{reelsEl.scrollBy({left:-340,behavior:'smooth'})};
+ytPrev.onclick=()=>stage.scrollBy({left:380,behavior:'smooth'});
+ytNext.onclick=()=>stage.scrollBy({left:-380,behavior:'smooth'});
+stage.addEventListener('scroll',updateYtUI,{passive:true});
+reelsPrev.onclick=()=>reelsEl.scrollBy({left:340,behavior:'smooth'});
+reelsNext.onclick=()=>reelsEl.scrollBy({left:-340,behavior:'smooth'});
 reelsEl.addEventListener('scroll',updateReelsUI,{passive:true});
-
-stage.addEventListener('pointerdown',e=>{
-  if(ytExpanded)return;
-  dragging=true;didDrag=false;dragStartX=e.clientX;dragStartOffset=ytOffset;yt.classList.add('dragging');
-});
-addEventListener('pointermove',e=>{
-  if(!dragging)return;
-  const dx=e.clientX-dragStartX;
-  if(Math.abs(dx)>6)didDrag=true;
-  ytOffset=clamp(dragStartOffset+dx,-getYtMax(),0);updateYtUI();
-});
-addEventListener('pointerup',()=>{dragging=false;yt.classList.remove('dragging')});
-addEventListener('pointercancel',()=>{dragging=false;yt.classList.remove('dragging')});
 addEventListener('resize',()=>{updateYtUI();updateReelsUI()});
 render();
 
