@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title> عبدالرحمن  | Video Editor & Creative Content Creator</title>
+<title>عبدالرحمن | Video Editor & Creative Content Creator</title>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
+:root{color-scheme:dark;--bg:#090b12;--panel:#131726e8;--ink:#f7f9fc;--mute:#c4cddc;--v:#7b6ef6;--p:#f06292;--t:#2dd4bf;--a:#fbbf24;--line:#ffffff26}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#2a1c6b,transparent 60%),var(--bg);min-height:100vh;overflow-x:hidden}
+body{font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;color:var(--ink);background:radial-gradient(ellipse at 50% -12%,#1b233c,transparent 62%),var(--bg);min-height:100vh;overflow-x:hidden}
 main,header,footer{width:min(1440px,95vw);margin:auto;padding:16px 24px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-radius:14px;background:#120d2bc2;border:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:12px;z-index:20}
 nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
@@ -60,14 +60,6 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
   72%{transform:translateY(-4px) scale(1.055)}
   100%{transform:translateY(-7px) scale(1.07)}
 }
-@keyframes frameSweep{
-  0%{transform:translateY(-120%)}
-  100%{transform:translateY(260%)}
-}
-@keyframes borderPulse{
-  0%,100%{opacity:.65}
-  50%{opacity:1}
-}
 
 .services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .services li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;border-inline-start:4px solid var(--v);backdrop-filter:blur(8px);transition:.25s;font-size:.93rem}
@@ -90,31 +82,13 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 
 .pan-track{display:flex;gap:18px;width:max-content;padding-inline-end:12px}
 .card{scroll-snap-align:start;flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
-.card:hover,.card:focus-visible{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.card:hover{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
-
-/* الفريم المتحرك على عرض الفيديوهات */
-.vid-frame{position:absolute;inset:7px;border-radius:12px;pointer-events:none;z-index:3;opacity:0;transform:scale(1.04);transition:opacity .28s ease,transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden}
-.card:hover .vid-frame,.card:focus-visible .vid-frame,
-.reel-slide:hover .vid-frame,.reel-slide:focus-visible .vid-frame,
-.pod-card:hover .vid-frame,.pod-card:focus-visible .vid-frame{opacity:1;transform:scale(1)}
-.vid-frame::before{content:"";position:absolute;inset:0;border-radius:12px;background:
-  linear-gradient(90deg,var(--t) 16px,transparent 0) 0 0/100% 2px no-repeat,
-  linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 0/100% 2px no-repeat,
-  linear-gradient(90deg,var(--t) 16px,transparent 0) 0 100%/100% 2px no-repeat,
-  linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 100%/100% 2px no-repeat,
-  linear-gradient(180deg,var(--t) 16px,transparent 0) 0 0/2px 100% no-repeat,
-  linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 0 0/2px 100% no-repeat,
-  linear-gradient(180deg,var(--t) 16px,transparent 0) 100% 0/2px 100% no-repeat,
-  linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 100% 0/2px 100% no-repeat;
-  animation:borderPulse 1.6s ease-in-out infinite}
-.vid-frame::after{content:"";position:absolute;inset-inline:0;height:28%;background:linear-gradient(180deg,transparent,rgba(25,211,197,.22),transparent);animation:frameSweep 2.1s linear infinite}
-
 .th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--v),var(--p));display:grid;place-items:center;overflow:hidden}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .card:hover .th img{transform:scale(1.1)}
-.th span{position:relative;z-index:4;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
+.th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
 .card:hover .th span{transform:scale(1.14);background:var(--p);color:#170511;border-color:transparent}
 .card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px}
 .card b{font-weight:600;font-size:.93rem;line-height:1.45}
@@ -144,8 +118,7 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
 .reel-slide>*{position:relative;z-index:1}
-.reel-slide .vid-frame{z-index:2}
-.reel-slide:hover,.reel-slide:focus-visible{opacity:1;border-color:var(--p);box-shadow:0 22px 44px #ff4d8d3b;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.reel-slide:hover{opacity:1;border-color:var(--p);box-shadow:0 22px 44px #ff4d8d3b;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .reel-slide:hover img{transform:scale(1.09);opacity:.66}
 .reel-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .reel-tag{font-size:.73rem;color:var(--t);border:1px solid #19d3c566;background:#09051acc;padding:3px 9px;border-radius:999px}
@@ -154,8 +127,8 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .reel-slide span{font-size:.8rem;color:#dcd4ff;display:block;margin-top:4px}
 
 .pod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-top:8px}
-.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:grid;position:relative}
-.pod-card:hover,.pod-card:focus-visible{border-color:var(--t);box-shadow:0 20px 42px #19d3c533;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:grid}
+.pod-card:hover{border-color:var(--t);box-shadow:0 20px 42px #19d3c533;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .pod-card .th span{background:#19d3c5d9;color:#051817;border-color:transparent}
 .soon-box{border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);min-height:180px;font-size:.92rem}
 
@@ -212,7 +185,7 @@ footer .btn{margin-inline:6px}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
 @media(max-width:960px){.hero{grid-template-columns:1fr}}
 @media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.reel-slide{flex-basis:66vw}.rail-arrow{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){.head,.orbit-ring,.eq-bars i,.vid-frame::before,.vid-frame::after{animation:none}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.head,.orbit-ring,.eq-bars i{animation:none}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
 
 .scroll-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:50;pointer-events:none;background:transparent}
 .scroll-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--t),var(--v),var(--p),var(--a));box-shadow:0 0 14px #7c5cffaa;transition:width .08s linear}
@@ -232,13 +205,50 @@ footer .btn{margin-inline:6px}
 .review-card::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(260px at var(--rx,50%) var(--ry,50%),#19d3c51c,transparent 70%);opacity:0;transition:opacity .25s}
 .review-card:hover::before{opacity:1}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-card::before,.tl-meta .live-dot::before{animation:none}}
+
+@keyframes frameSweep{0%{transform:translateY(-120%)}100%{transform:translateY(260%)}}
+@keyframes borderPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.vid-frame{position:absolute;inset:7px;border-radius:12px;pointer-events:none;z-index:3;opacity:0;transform:scale(1.04);transition:opacity .28s ease,transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.card:hover .vid-frame,.card:focus-visible .vid-frame,.reel-slide:hover .vid-frame,.reel-slide:focus-visible .vid-frame,.pod-card:hover .vid-frame,.pod-card:focus-visible .vid-frame{opacity:1;transform:scale(1)}
+.vid-frame::before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(90deg,var(--t) 16px,transparent 0) 0 0/100% 2px no-repeat,linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 0/100% 2px no-repeat,linear-gradient(90deg,var(--t) 16px,transparent 0) 0 100%/100% 2px no-repeat,linear-gradient(90deg,transparent calc(100% - 16px),var(--p) 0) 0 100%/100% 2px no-repeat,linear-gradient(180deg,var(--t) 16px,transparent 0) 0 0/2px 100% no-repeat,linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 0 0/2px 100% no-repeat,linear-gradient(180deg,var(--t) 16px,transparent 0) 100% 0/2px 100% no-repeat,linear-gradient(180deg,transparent calc(100% - 16px),var(--p) 0) 100% 0/2px 100% no-repeat;animation:borderPulse 1.6s ease-in-out infinite}
+.vid-frame::after{content:"";position:absolute;inset-inline:0;height:28%;background:linear-gradient(180deg,transparent,rgba(25,211,197,.22),transparent);animation:frameSweep 2.1s linear infinite}
+.reel-slide .vid-frame{z-index:2}
+.th span{z-index:4}
+
+.studio-list{display:grid;gap:8px;margin-top:6px}
+.studio-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#09051a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.84rem}
+.studio-item-info{display:flex;gap:10px;align-items:center;min-width:0;flex:1}
+.studio-item-info img{width:68px;height:38px;object-fit:cover;border-radius:6px;flex:none;background:#1a123d}
+.studio-item-title{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-item-meta{font-size:.74rem;color:var(--mute)}
+.studio-item-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:#ffffff12;color:var(--ink);font:inherit;font-size:.76rem;cursor:pointer}
+.mini-btn:hover{border-color:var(--t);color:var(--t)}
+.mini-btn.del{border-color:#ff4d8d66;background:#ff4d8d18;color:#ff9ab8}
+.edit-dialog{margin:auto;width:min(480px,94vw);background:linear-gradient(165deg,#18113c,#0b0720);border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--ink)}
+.edit-dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
+.edit-dialog h3{font-size:1.15rem;font-weight:800;margin-bottom:10px}
+.edit-dialog form{display:grid;gap:10px}
+.edit-dialog label{display:grid;gap:4px;font-size:.82rem;color:var(--mute)}
+.edit-dialog input{width:100%;background:#09051a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit}
+.edit-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+
+header{background:linear-gradient(180deg,#0f1320cc,#090b1200);border-radius:22px}
+nav{background:#0d111de6;border-color:#ffffff33}
+.brand-mark{font-size:1.25rem;letter-spacing:.3px;direction:rtl;color:#ffffff}
+.badge{background:#2dd4bf1c;border-color:#2dd4bf66;color:#99f6e4}
+h1{background:linear-gradient(135deg,#ffffff 30%,#e2e8f0 70%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card{background:linear-gradient(160deg,#151b2ee6,#0c101cf0);border-color:#ffffff2e;box-shadow:0 20px 46px #00000066}
+.btn{background:linear-gradient(135deg,#f472b6,#fb7185);color:#14070d}
+.btn.alt{background:linear-gradient(135deg,#2dd4bf,#34d399);color:#061b18}
+.neb{background:radial-gradient(40vw 32vw at 82% 20%,#6366f12b,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ec48991c,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#14b8a622,transparent 70%)}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 <header>
   <nav>
-    <b class="brand-mark">BODA<span>.</span></b>
+    <b class="brand-mark">عبدالرحمن<span>.</span></b>
     <div class="nav-actions">
       <button type="button" id="loginBtn">تسجيل الدخول</button>
       <button type="button" id="toggleStudio" hidden>+ وضع التعديل</button>
@@ -248,11 +258,11 @@ footer .btn{margin-inline:6px}
   <div class="hero">
     <div>
       <div class="badge">مونتير فيديو وموشن جرافيك</div>
-      <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
-      <p>بساعد البراندات وصنّاع المحتوى يحولوا الأفكار لفيديوهات جذابة. 3 سنين خبرة عملية في المونتاج والتصوير وصناعة محتوى السوشيال ميديا بإيقاع بصري مدروس.</p>
+      <h1>بنحول افكارك لفيديوهات تخطف العين!</h1>
+      <p>بساعد البراندات وصناع المحتوى يحولوا الافكار لفيديوهات جذابة. 3 سنين خبرة عملية في المونتاج والتصوير وصناعة محتوى السوشيال ميديا بايقاع بصري مدروس.</p>
       <div class="actions">
         <a class="btn" href="#work">شوف شغلي</a>
-        <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك</a>
+        <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدا مشروعك</a>
       </div>
     </div>
     <aside class="hero-card" aria-label="ملخص الخبرة">
@@ -264,7 +274,7 @@ footer .btn{margin-inline:6px}
       </div>
       <div class="stats">
         <div class="stat"><strong>+3</strong><span>سنوات خبرة</span></div>
-        <div class="stat"><strong>4K / 60fps</strong><span>دقة وإيقاع التسليم</span></div>
+        <div class="stat"><strong>4K / 60fps</strong><span>دقة وايقاع التسليم</span></div>
       </div>
       <div class="stack">
         <i>Premiere Pro</i><i>After Effects</i><i>CapCut</i><i>Motion Graphics</i><i>Color Grading</i><i>Photography</i>
@@ -284,7 +294,7 @@ footer .btn{margin-inline:6px}
   <ul class="services">
     <li>مونتاج فيديو احترافي</li>
     <li>موشن جرافيك بسيط وجذاب</li>
-    <li>تحسين الألوان والصوت</li>
+    <li>تحسين الالوان والصوت</li>
     <li>نصوص ومؤثرات بصرية حديثة</li>
     <li>تصدير جاهز للسوشيال ميديا</li>
   </ul>
@@ -299,7 +309,7 @@ footer .btn{margin-inline:6px}
       </div>
     </div>
     <div class="bar-wrap">
-      <div class="hint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
+      <div class="hint">اسحب الشريط او استخدم السهمين للتنقل، واضغط على اي كارت للمشاهدة.</div>
       <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
     </div>
     <div class="section-footer">
@@ -330,31 +340,32 @@ footer .btn{margin-inline:6px}
   <section class="reveal" id="reviews" aria-labelledby="reviewsTitle">
     <div class="reviews-intro">
       <div>
-        <h2 id="reviewsTitle">آراء العملاء</h2>
-        <p>شهادات وتقييمات العملاء على أعمال المونتاج والموشن جرافيك.</p>
+        <h2 id="reviewsTitle">اراء العملاء</h2>
+        <p>شهادات وتقييمات العملاء على اعمال المونتاج والموشن جرافيك.</p>
       </div>
     </div>
     <div class="reviews-grid" id="reviewsGrid"></div>
   </section>
 
-  <section class="studio-panel" id="studio" aria-label="وضع التعديل وإدارة المحتوى">
+  <section class="studio-panel" id="studio" aria-label="وضع التعديل وادارة المحتوى">
     <div class="studio-box">
-      <h3 style="margin:0 0 6px">إضافة فيديو جديد</h3>
+      <h3 style="margin:0 0 6px">اضافة فيديو جديد</h3>
       <form class="studio-form" id="addForm">
         <select id="kind" aria-label="نوع الفيديو">
           <option value="long">فيديو طويل (YouTube)</option>
           <option value="short">ريلز / شورتس (9:16)</option>
           <option value="podcast">بودكاست</option>
         </select>
-        <input id="ytInput" type="text" placeholder="رابط يوتيوب أو ID" required>
+        <input id="ytInput" type="text" placeholder="رابط يوتيوب او ID" required>
         <input id="titleInput" type="text" placeholder="عنوان الفيديو" required>
-        <input id="tagInput" type="text" placeholder="تصنيف أو ملاحظة (مثال: مونتاج سريع)">
-        <button class="btn alt" type="submit">إضافة وحفظ</button>
+        <input id="tagInput" type="text" placeholder="تصنيف او ملاحظة (مثال: مونتاج سريع)">
+        <input id="thumbInput" type="url" placeholder="رابط ثمنيل مخصص (اختياري)">
+        <button class="btn alt" type="submit">اضافة وحفظ</button>
       </form>
     </div>
 
     <div class="studio-box">
-      <h3 style="margin:0 0 6px">إضافة رأي عميل</h3>
+      <h3 style="margin:0 0 6px">اضافة راي عميل</h3>
       <form class="studio-form" id="reviewForm">
         <input id="clientName" type="text" placeholder="اسم العميل" required>
         <input id="clientType" type="text" placeholder="نوع الخدمة (مثال: مونتاج يوتيوب)" required>
@@ -364,10 +375,21 @@ footer .btn{margin-inline:6px}
           <option value="3">★★★☆☆ (3/5)</option>
         </select>
         <input id="clientComment" type="text" placeholder="تعليق العميل" required>
-        <button class="btn" type="submit">إضافة التقييم</button>
+        <button class="btn" type="submit">اضافة التقييم</button>
       </form>
     </div>
 
+    <div class="studio-box">
+      <h3 style="margin:0 0 6px">تعديل الفيديوهات الحالية (العنوان والثمنيل والتصنيف)</h3>
+      <div class="studio-actions">
+        <select id="manageKind" aria-label="اختر قسم الفيديوهات" style="background:#0a061c;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);font:inherit">
+          <option value="videos">فيديوهات يوتيوب الطويلة</option>
+          <option value="reels">ريلز وشورتس</option>
+          <option value="podcasts">بودكاست</option>
+        </select>
+      </div>
+      <div class="studio-list" id="studioList"></div>
+    </div>
     <div class="studio-actions">
       <button class="btn ghost" type="button" id="copyJson">نسخ JSON للتثبيت</button>
       <button class="btn ghost" type="button" id="resetData">استرجاع الافتراضي</button>
@@ -378,29 +400,47 @@ footer .btn{margin-inline:6px}
   </section>
 </main>
 <footer id="contact">
-  <h2>خلّي فكرتك تظهر بشكل يستحق</h2>
+  <h2>خلي فكرتك تظهر بشكل يستحق</h2>
   <p style="margin:0 auto 14px">BODA — Video Editing · Motion Graphics · Content Creation</p>
   <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني واتساب</a>
-  <a class="btn" href="mailto:mosbahabdo6@gmail.com">ابعتلي إيميل</a>
+  <a class="btn" href="mailto:mosbahabdo6@gmail.com">ابعتلي ايميل</a>
   <p style="margin:16px auto 0"><a href="tel:01098418132" dir="ltr">01098418132</a><br>mosbahabdo6@gmail.com</p>
 </footer>
 
 <dialog class="login-dialog" id="loginDlg" aria-labelledby="loginTitle">
   <h3 id="loginTitle">تسجيل الدخول لوضع التعديل</h3>
-  <p>أدخل كود الإدارة لفتح إضافة الفيديوهات وتعديل آراء العملاء.</p>
+  <p>ادخل كود الادارة لفتح اضافة الفيديوهات وتعديل اراء العملاء.</p>
   <form id="loginForm">
-    <input id="studioPass" type="password" placeholder="كود الإدارة" autocomplete="current-password" required>
+    <input id="studioPass" type="password" placeholder="كود الادارة" autocomplete="current-password" required>
     <div class="login-error" id="loginError"></div>
     <div class="login-btns">
-      <button class="btn ghost" type="button" id="cancelLogin">إلغاء</button>
+      <button class="btn ghost" type="button" id="cancelLogin">الغاء</button>
       <button class="btn alt" type="submit">دخول</button>
     </div>
   </form>
 </dialog>
 
-<dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
+<dialog class="edit-dialog" id="editDlg" aria-labelledby="editTitle">
+  <h3 id="editTitle">تعديل بيانات الفيديو</h3>
+  <form id="editForm">
+    <label>العنوان
+      <input id="editTitleInput" type="text" required>
+    </label>
+    <label>التصنيف / الملاحظة
+      <input id="editTagInput" type="text">
+    </label>
+    <label>رابط الثمنيل (اتركه فارغا لثمنيل يوتيوب الافتراضي)
+      <input id="editThumbInput" type="url" placeholder="https://...">
+    </label>
+    <div class="edit-btns">
+      <button class="btn ghost" type="button" id="cancelEdit">الغاء</button>
+      <button class="btn alt" type="submit">حفظ التعديل</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="dlg"><div id="player"></div><button id="close" type="button">اغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v14';
+const STORAGE_KEY='abdo_portfolio_v15';
 const STUDIO_KEY='BODA2026';
 
 const defaultVideos=[
@@ -419,7 +459,7 @@ const defaultReels=[
  {id:'QIBih8BbMNs',title:'مذنب هالي في روما القديمة',note:'تلوين تاريخي وبصري'},
  {id:'YKeYPGjFaw0',title:'أدرينالين السرعة: Speed Ramp Edit',note:'VFX & Smooth Transitions'},
  {id:'oMChe1pI_VA',title:'مونتاج عقاري: أرض العقيق بالرياض',note:'3D Map & Motion Graphics'},
- {id:'5conciELqk4',title:'توعية طبية: أمراض الدم (د. غادة مخدوم)','note':'مونتاج طبي ونصوص توضيحية'}
+ {id:'5conciELqk4',title:'توعية طبية: أمراض الدم (د. غادة مخدوم)','note:'مونتاج طبي ونصوص توضيحية'}
 ];
 const defaultPodcasts=[
  ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست']
@@ -462,14 +502,20 @@ function isOwner(){
 }
 function syncOwnerUI(){
   const owner=isOwner();
-  loginBtn.hidden=owner;
-  toggleStudioBtn.hidden=!owner;
+  loginBtn.hidden=false;
+  loginBtn.textContent=owner?'تسجيل الدخول ✓':'تسجيل الدخول';
+  toggleStudioBtn.hidden=true;
   document.body.classList.toggle('studio-active',owner);
   if(!owner)studio.classList.remove('open');
 }
 syncOwnerUI();
 
 loginBtn.onclick=()=>{
+  if(isOwner()){
+    studio.classList.toggle('open');
+    if(studio.classList.contains('open'))studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
   loginError.textContent='';
   studioPass.value='';
   loginDlg.showModal();
@@ -567,12 +613,103 @@ function renderReviews(){
   });
 }
 
+function getThumb(id,customThumb){
+  const t=String(customThumb||'').trim();
+  if(t)return t;
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
+const studioList=document.getElementById('studioList');
+const manageKind=document.getElementById('manageKind');
+const editDlg=document.getElementById('editDlg');
+const editForm=document.getElementById('editForm');
+const editTitleInput=document.getElementById('editTitleInput');
+const editTagInput=document.getElementById('editTagInput');
+const editThumbInput=document.getElementById('editThumbInput');
+let editingTarget=null;
+
+function openEditModal(kind,idx){
+  if(!isOwner())return;
+  editingTarget={kind,idx};
+  if(kind==='reels'){
+    const r=state.reels[idx];
+    editTitleInput.value=r.title||'';
+    editTagInput.value=r.note||'';
+    editThumbInput.value=r.thumb||'';
+  }else{
+    const arr=kind==='podcasts'?state.podcasts:state.videos;
+    const item=arr[idx];
+    editTitleInput.value=item[1]||'';
+    editTagInput.value=item[2]||'';
+    editThumbInput.value=item[3]||'';
+  }
+  editDlg.showModal();
+  editTitleInput.focus();
+}
+document.getElementById('cancelEdit').onclick=()=>editDlg.close();
+editForm.onsubmit=e=>{
+  e.preventDefault();
+  if(!isOwner()||!editingTarget)return;
+  const {kind,idx}=editingTarget;
+  const title=editTitleInput.value.trim();
+  const tag=editTagInput.value.trim();
+  const thumb=editThumbInput.value.trim();
+  if(!title)return;
+  if(kind==='reels'){
+    state.reels[idx]={...state.reels[idx],title,note:tag||'Shorts',thumb};
+  }else{
+    const arr=kind==='podcasts'?state.podcasts:state.videos;
+    arr[idx]=[arr[idx][0],title,tag||(kind==='podcasts'?'بودكاست':'مونتاج'),thumb];
+  }
+  save();
+  editDlg.close();
+  studioStatus.textContent='تم تحديث العنوان والثمنيل وحفظهما.';
+};
+
+function renderStudioList(){
+  if(!studioList)return;
+  const kind=manageKind.value;
+  studioList.innerHTML='';
+  const rows=kind==='reels'
+    ?state.reels.map((r,idx)=>({idx,id:r.id,title:r.title,tag:r.note||'Shorts',thumb:r.thumb||''}))
+    :(kind==='podcasts'?state.podcasts:state.videos).map((v,idx)=>({idx,id:v[0],title:v[1],tag:v[2]||'',thumb:v[3]||''}));
+  rows.forEach(row=>{
+    const div=document.createElement('div');
+    div.className='studio-item';
+    div.innerHTML=`
+      <div class="studio-item-info">
+        <img src="${escapeHtml(getThumb(row.id,row.thumb))}" alt="" onerror="this.style.display='none'">
+        <div style="min-width:0">
+          <div class="studio-item-title">${escapeHtml(row.title)}</div>
+          <div class="studio-item-meta">${escapeHtml(row.tag)} · ${escapeHtml(row.id)}</div>
+        </div>
+      </div>
+      <div class="studio-item-btns">
+        <button type="button" class="mini-btn edit">تعديل العنوان والثمنيل</button>
+        <button type="button" class="mini-btn del">حذف</button>
+      </div>
+    `;
+    div.querySelector('.edit').onclick=()=>openEditModal(kind,row.idx);
+    div.querySelector('.del').onclick=()=>{
+      if(!isOwner())return;
+      if(kind==='reels')state.reels.splice(row.idx,1);
+      else if(kind==='podcasts')state.podcasts.splice(row.idx,1);
+      else state.videos.splice(row.idx,1);
+      save();
+      studioStatus.textContent='تم حذف الفيديو.';
+    };
+    studioList.append(div);
+  });
+}
+manageKind.onchange=renderStudioList;
+
 function render(){
   yt.innerHTML='';
-  state.videos.forEach(([id,title,tag])=>{
+  state.videos.forEach((v)=>{
+    const [id,title,tag,thumb]=v;
     const btn=document.createElement('button');
     btn.type='button';btn.className='card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="${escapeHtml(getThumb(id,thumb))}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
     const img=btn.querySelector('img');
     if(img)img.addEventListener('load',()=>requestAnimationFrame(updateYtUI),{once:true});
     btn.onclick=()=>openVideo(id,title,false);
@@ -584,20 +721,22 @@ function render(){
     const btn=document.createElement('button');
     btn.type='button';btn.className='reel-slide';
     const num=String(idx+1).padStart(2,'0');
-    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
+    btn.innerHTML=`<img src="${escapeHtml(getThumb(r.id,r.thumb))}" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
     btn.onclick=()=>openVideo(r.id,r.title,true);
     reelsEl.append(btn);
   });
 
   podEl.innerHTML='';
   const podsToShow=podExpanded?state.podcasts:state.podcasts.slice(0,3);
-  podsToShow.forEach(([id,title,tag])=>{
+  podsToShow.forEach((p)=>{
+    const [id,title,tag,thumb]=p;
     const btn=document.createElement('button');
     btn.type='button';btn.className='pod-card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="${escapeHtml(getThumb(id,thumb))}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
     btn.onclick=()=>openVideo(id,title,false);
     podEl.append(btn);
   });
+  renderStudioList();
   if(!podExpanded){
     for(let i=podsToShow.length;i<3;i++){
       const box=document.createElement('div');
@@ -648,9 +787,10 @@ document.getElementById('addForm').onsubmit=e=>{
   const title=document.getElementById('titleInput').value.trim();
   const tag=document.getElementById('tagInput').value.trim();
   if(!id){studioStatus.textContent='تأكد من رابط يوتيوب أو الـ ID (11 حرف).';return;}
-  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts'});
-  else if(kind==='podcast')state.podcasts.unshift([id,title,tag||'بودكاست']);
-  else state.videos.unshift([id,title,tag||'مونتاج']);
+  const thumb=document.getElementById('thumbInput').value.trim();
+  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts',thumb});
+  else if(kind==='podcast')state.podcasts.unshift([id,title,tag||'بودكاست',thumb]);
+  else state.videos.unshift([id,title,tag||'مونتاج',thumb]);
   save();e.target.reset();studioStatus.textContent='تمت إضافة الفيديو وحفظه.';
 };
 
