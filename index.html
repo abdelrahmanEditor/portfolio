@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عبدالرحمن  | مونتير فيديو وموشن جرافيك</title>
+<title>عبدالرحمن | مونتير فيديو وموشن جرافيك</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
+<link rel="apple-touch-icon" href="./favicon.png">
+<link rel="shortcut icon" href="./favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
@@ -11,8 +15,8 @@
 body{font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#2a1c6b,transparent 60%),var(--bg);min-height:100vh;overflow-x:hidden}
 main,header,footer{width:min(1440px,95vw);margin:auto;padding:16px 24px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-radius:14px;background:#120d2bc2;border:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:12px;z-index:20}
-nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
-nav b::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--t))}
+nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.nav-logo{width:30px;height:30px;border-radius:9px;object-fit:cover;border:1px solid #ffffff38;box-shadow:0 0 14px #7c5cff77}
 .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
 nav a,nav button{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font:inherit;font-size:.86rem;transition:.25s;background:transparent;color:inherit;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--t);color:var(--t)}
@@ -45,55 +49,63 @@ p{color:var(--mute);max-width:64ch;margin-top:10px}
 
 h2{font-size:1.5rem;font-weight:800;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--v),var(--t));transform:rotate(45deg)}
-.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 12px}
-.sec-head h2{margin:0}
-.nav-arrows{display:flex;gap:8px;direction:ltr}
-.arrow-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#161038d9;color:var(--ink);font-size:1rem;cursor:pointer;transition:.2s;display:grid;place-items:center}
-.arrow-btn:hover{border-color:var(--t);color:var(--t);transform:translateY(-1px)}
+
+@keyframes cardBounce{
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-11px) scale(1.08)}
+  72%{transform:translateY(-4px) scale(1.055)}
+  100%{transform:translateY(-7px) scale(1.07)}
+}
 
 .services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .services li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;border-inline-start:4px solid var(--v);backdrop-filter:blur(8px);transition:.25s;font-size:.93rem}
 .services li:nth-child(2n){border-inline-start-color:var(--p)}.services li:nth-child(3n){border-inline-start-color:var(--t)}
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
 
-.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:12px 2px;mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%)}
-.pan-track{display:flex;gap:16px;will-change:transform;width:max-content;touch-action:pan-y}
-.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;transition:transform .2s ease-out,box-shadow .25s,border-color .25s;backdrop-filter:blur(8px)}
-.card:hover{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 18px 40px #7c5cff77;z-index:2}
+.rail-wrap{position:relative}
+.rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:transform .2s,border-color .2s,background .2s}
+.rail-arrow:hover{border-color:var(--t);color:var(--t);background:#17103de6;transform:translateY(-50%) scale(1.08)}
+.rail-arrow.prev{right:10px}
+.rail-arrow.next{left:10px}
+
+.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:22px 10px;mask-image:linear-gradient(90deg,transparent 0%,#00000066 4%,#000 10%,#000 90%,#00000066 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000066 4%,#000 10%,#000 90%,#00000066 96%,transparent 100%)}
+.pan-track{display:flex;gap:18px;will-change:transform;width:max-content;touch-action:pan-y}
+.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.92;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
+.card:hover{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
 .th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--v),var(--p));display:grid;place-items:center;overflow:hidden}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .th img{transform:scale(1.08)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .th img{transform:scale(1.1)}
 .th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
-.card:hover .th span{transform:scale(1.12);background:var(--p);color:#170511;border-color:transparent}
+.card:hover .th span{transform:scale(1.14);background:var(--p);color:#170511;border-color:transparent}
 .card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px}
 .card b{font-weight:600;font-size:.93rem;line-height:1.45}
 .card em{font-style:normal;font-size:.74rem;padding:3px 8px;border-radius:999px;background:#ffffff14;color:var(--t);flex:none}
 
-.bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
 .hint{font-size:.83rem;color:var(--mute);margin:0}
 .meter{flex:0 0 min(240px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
 .meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
 
-.reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent}
+.reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;mask-image:linear-gradient(90deg,transparent 0%,#00000066 3%,#000 8%,#000 92%,#00000066 97%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000066 3%,#000 8%,#000 92%,#00000066 97%,transparent 100%)}
 .reels-rail::-webkit-scrollbar{height:6px}
 .reels-rail::-webkit-scrollbar-thumb{background:#7c5cff66;border-radius:999px}
-.reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;transition:.25s}
-.reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .5s,opacity .3s}
+.reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;opacity:.92;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s}
+.reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
 .reel-slide>*{position:relative;z-index:1}
-.reel-slide:hover{border-color:var(--p);transform:translateY(-4px);box-shadow:0 18px 36px #ff4d8d2b}
-.reel-slide:hover img{transform:scale(1.07);opacity:.62}
+.reel-slide:hover{opacity:1;border-color:var(--p);box-shadow:0 22px 44px #ff4d8d3b;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
+.reel-slide:hover img{transform:scale(1.09);opacity:.66}
 .reel-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .reel-tag{font-size:.73rem;color:var(--t);border:1px solid #19d3c566;background:#09051acc;padding:3px 9px;border-radius:999px}
 .reel-play{width:34px;height:34px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff44;display:grid;place-items:center;font-size:.82rem}
 .reel-slide strong{font-size:.98rem;font-weight:700;display:block;line-height:1.35}
 .reel-slide span{font-size:.8rem;color:#dcd4ff;display:block;margin-top:4px}
 
-.pod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:.25s;display:grid}
-.pod-card:hover{border-color:var(--t);transform:translateY(-3px);box-shadow:0 16px 34px #19d3c522}
+.pod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-top:8px}
+.pod-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:grid}
+.pod-card:hover{border-color:var(--t);box-shadow:0 20px 42px #19d3c533;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .pod-card .th span{background:#19d3c5d9;color:#051817;border-color:transparent}
 .soon-box{border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);min-height:180px;font-size:.92rem}
 
@@ -120,14 +132,14 @@ footer .btn{margin-inline:6px}
 #space{inset:0;width:100%;height:100%;z-index:-1}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
 @media(max-width:960px){.hero{grid-template-columns:1fr}}
-@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.reel-slide{flex-basis:66vw}}
-@media(prefers-reduced-motion:reduce){.head{animation:none;left:40%}html{scroll-behavior:auto}}
+@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.reel-slide{flex-basis:66vw}.rail-arrow{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.head{animation:none;left:40%}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <nav>
-    <b>عبدالرحمن</b>
+    <b><img class="nav-logo" src="./favicon.png" alt="Boda Logo" onerror="this.remove()">عبدالرحمن</b>
     <div class="nav-actions">
       <button type="button" id="toggleStudio">+ إضافة فيديو</button>
       <a href="#contact">تواصل معايا</a>
@@ -170,29 +182,25 @@ footer .btn{margin-inline:6px}
     <li>تصدير جاهز للسوشيال ميديا</li>
   </ul>
 
-  <div class="sec-head">
-    <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
-    <div class="nav-arrows">
-      <button type="button" class="arrow-btn" id="ytPrev" aria-label="السابق">←</button>
-      <button type="button" class="arrow-btn" id="ytNext" aria-label="التالي">→</button>
+  <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
+  <div class="rail-wrap">
+    <button type="button" class="rail-arrow prev" id="ytPrev" aria-label="السابق">→</button>
+    <button type="button" class="rail-arrow next" id="ytNext" aria-label="التالي">←</button>
+    <div class="pan-stage" id="stage">
+      <div class="pan-track" id="yt"></div>
     </div>
   </div>
-  <div class="pan-stage" id="stage">
-    <div class="pan-track" id="yt"></div>
-  </div>
   <div class="bar-wrap">
-    <div class="hint">حرّك الماوس أو استخدم السهمين للتنقل بين الفيديوهات، واضغط على أي كارت للمشاهدة.</div>
+    <div class="hint">حرّك الماوس أو استخدم السهمين على الفيديوهات للتنقل، واضغط على أي كارت للمشاهدة.</div>
     <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
   </div>
 
-  <div class="sec-head">
-    <h2>ريلز وشورتس</h2>
-    <div class="nav-arrows">
-      <button type="button" class="arrow-btn" id="reelsPrev" aria-label="السابق">←</button>
-      <button type="button" class="arrow-btn" id="reelsNext" aria-label="التالي">→</button>
-    </div>
+  <h2>ريلز وشورتس</h2>
+  <div class="rail-wrap">
+    <button type="button" class="rail-arrow prev" id="reelsPrev" aria-label="السابق">→</button>
+    <button type="button" class="rail-arrow next" id="reelsNext" aria-label="التالي">←</button>
+    <div class="reels-rail" id="reels"></div>
   </div>
-  <div class="reels-rail" id="reels"></div>
 
   <h2>بودكاست</h2>
   <div class="pod-grid" id="podcasts"></div>
@@ -229,7 +237,7 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v2';
+const STORAGE_KEY='abdo_portfolio_v6';
 const defaultVideos=[
  ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
  ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية'],
@@ -244,7 +252,9 @@ const defaultReels=[
  {id:'tBplptdPtm0',title:'معايير الاحتراف في الرياضة السعودية',note:'مونتاج رياضي وديناميكي'},
  {id:'KAI-azp9XtY',title:'أزمة إعلان بيبسي الشهير',note:'ستوري تيلينج وتسويق'},
  {id:'QIBih8BbMNs',title:'مذنب هالي في روما القديمة',note:'تلوين تاريخي وبصري'},
- {id:'YKeYPGjFaw0',title:'أدرينالين السرعة: Speed Ramp Edit',note:'VFX & Smooth Transitions'}
+ {id:'YKeYPGjFaw0',title:'أدرينالين السرعة: Speed Ramp Edit',note:'VFX & Smooth Transitions'},
+ {id:'oMChe1pI_VA',title:'مونتاج عقاري: أرض العقيق بالرياض',note:'3D Map & Motion Graphics'},
+ {id:'5conciELqk4',title:'توعية طبية: أمراض الدم (د. غادة مخدوم)','note':'مونتاج طبي ونصوص توضيحية'}
 ];
 const defaultPodcasts=[
  ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست']
@@ -290,7 +300,6 @@ function bindCardTilt(){
       if(e.pointerType!=='mouse')return;
       const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%');
-      el.style.transform=`perspective(700px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg) scale(1.03)`;
     });
     el.addEventListener('pointerleave',()=>{hoverCard=false;el.style.transform=''});
   });
@@ -401,8 +410,8 @@ function updatePan(){
 
 document.getElementById('ytPrev').onclick=()=>{targetRatio=clamp(targetRatio-0.35,0,1)};
 document.getElementById('ytNext').onclick=()=>{targetRatio=clamp(targetRatio+0.35,0,1)};
-document.getElementById('reelsPrev').onclick=()=>{reelsEl.scrollBy({left:-320,behavior:'smooth'})};
-document.getElementById('reelsNext').onclick=()=>{reelsEl.scrollBy({left:320,behavior:'smooth'})};
+document.getElementById('reelsPrev').onclick=()=>{reelsEl.scrollBy({left:320,behavior:'smooth'})};
+document.getElementById('reelsNext').onclick=()=>{reelsEl.scrollBy({left:-320,behavior:'smooth'})};
 
 stage.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||hoverCard)return;
