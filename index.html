@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عبدالرحمن | مونتير فيديو وموشن جرافيك</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=3">
-<link rel="apple-touch-icon" href="./favicon.png?v=3">
-<link rel="shortcut icon" href="./favicon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=4">
+<link rel="apple-touch-icon" href="./favicon.png?v=4">
+<link rel="shortcut icon" href="./favicon.png?v=4">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
@@ -16,8 +16,8 @@ body{font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;co
 main,header,footer{width:min(1440px,95vw);margin:auto;padding:16px 24px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-radius:14px;background:#120d2bc2;border:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:12px;z-index:20}
 nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
-.nav-logo{width:30px;height:30px;border-radius:9px;object-fit:cover;border:1px solid #ffffff38;box-shadow:0 0 14px #7c5cff77}
-.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+.nav-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;transform:scale(1.15);border:1px solid #ffffff44;box-shadow:0 0 16px #7c5cff88;background:#070414}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 nav a,nav button{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font:inherit;font-size:.86rem;transition:.25s;background:transparent;color:inherit;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--t);color:var(--t)}
 a{color:inherit;text-decoration:none}
@@ -79,9 +79,9 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .rail-arrow.next{left:10px}
 
 .pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:22px 10px;transition:mask-image .25s,-webkit-mask-image .25s}
-.pan-stage.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
-.pan-stage.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 100%)}
-.pan-stage.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 93%,transparent 100%)}
+.pan-stage.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%)}
+.pan-stage.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 100%)}
+.pan-stage.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 95%,transparent 100%)}
 
 .pan-track{display:flex;gap:18px;will-change:transform;width:max-content;touch-action:pan-y;cursor:grab}
 .pan-track.dragging{cursor:grabbing}
@@ -112,13 +112,12 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .is-expanded-grid .rail-arrow,.is-expanded-grid .bar-wrap{display:none}
 
 .reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
-.reels-rail.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%)}
-.reels-rail.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 100%)}
-.reels-rail.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%)}
+.reels-rail.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%)}
+.reels-rail.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 100%)}
+.reels-rail.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 95%,transparent 100%)}
 .reels-rail::-webkit-scrollbar{height:6px}
 .reels-rail::-webkit-scrollbar-thumb{background:#7c5cff66;border-radius:999px}
 .is-expanded-grid .reels-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));overflow:visible;mask-image:none;-webkit-mask-image:none}
-.is-expanded-grid .reel-slide{aspect-ratio:9/15}
 .reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s}
 .reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
@@ -165,10 +164,12 @@ footer .btn{margin-inline:6px}
 </style>
 </head>
 <body>
+<audio id="bgMusic" src="./song.mp3" preload="auto" loop></audio>
 <header>
   <nav>
-    <b><img class="nav-logo" src="./favicon.png?v=3" alt="Boda Logo">عبدالرحمن</b>
+    <b><img class="nav-logo" src="./favicon.png?v=4" alt="Boda Logo">عبدالرحمن</b>
     <div class="nav-actions">
+      <button type="button" id="musicBtn" aria-label="التحكم في صوت الخلفية">🎵 15%</button>
       <button type="button" id="toggleStudio" hidden>+ إضافة فيديو</button>
       <a href="#contact">تواصل معايا</a>
     </div>
@@ -287,8 +288,9 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v9';
+const STORAGE_KEY='abdo_portfolio_v10';
 const STUDIO_KEY='BODA2026';
+const BG_VOLUME=0.15;
 const defaultVideos=[
  ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
  ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية'],
@@ -310,6 +312,41 @@ const defaultReels=[
 const defaultPodcasts=[
  ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست']
 ];
+
+const bgMusic=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn');
+let userMuted=false,autoStarted=false;
+bgMusic.volume=BG_VOLUME;
+function syncMusicUI(){
+  musicBtn.textContent=(bgMusic.paused||bgMusic.muted)?'🔇 ميوت':'🎵 15%';
+}
+async function tryAutoPlay(){
+  if(userMuted||autoStarted)return;
+  try{
+    bgMusic.muted=false;
+    bgMusic.volume=BG_VOLUME;
+    await bgMusic.play();
+    autoStarted=true;
+  }catch(_){}
+  syncMusicUI();
+}
+tryAutoPlay();
+['pointerdown','keydown','touchstart'].forEach(evt=>{
+  addEventListener(evt,()=>{if(!autoStarted&&!userMuted)tryAutoPlay();},{once:true,passive:true});
+});
+musicBtn.onclick=async()=>{
+  if(bgMusic.paused||bgMusic.muted){
+    userMuted=false;bgMusic.muted=false;bgMusic.volume=BG_VOLUME;
+    await bgMusic.play().catch(()=>{});
+  }else{
+    userMuted=true;bgMusic.muted=true;bgMusic.pause();
+  }
+  syncMusicUI();
+};
+function muteMusicForVideo(){bgMusic.muted=true;bgMusic.pause();syncMusicUI();}
+function restoreMusicAfterVideo(){
+  if(userMuted){bgMusic.muted=true;syncMusicUI();return;}
+  bgMusic.muted=false;bgMusic.volume=BG_VOLUME;bgMusic.play().catch(()=>{});syncMusicUI();
+}
 
 function loadData(){
   try{
@@ -367,6 +404,7 @@ function extractId(raw){
 let didDrag=false;
 function openVideo(id,title,isShort=false){
   if(didDrag){didDrag=false;return;}
+  muteMusicForVideo();
   dlg.classList.toggle('is-short',isShort);
   player.innerHTML=location.protocol.startsWith('http')
     ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay;fullscreen;encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${title}"></iframe>`
@@ -434,8 +472,7 @@ function render(){
 
   jsonOut.value=JSON.stringify(state,null,2);
   bindCardTilt();
-  updateYtUI();
-  updateReelsUI();
+  requestAnimationFrame(()=>{updateYtUI();updateReelsUI();});
 }
 
 ytAllBtn.onclick=()=>{
@@ -487,12 +524,12 @@ document.getElementById('resetData').onclick=()=>{
   render();studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
 };
 document.getElementById('close').onclick=()=>dlg.close();
-dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short')};
+dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');restoreMusicAfterVideo();};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ytOffset=0,dragging=false,dragStartX=0,dragStartOffset=0;
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function getYtMax(){return Math.max(0,yt.scrollWidth-stage.clientWidth)}
+function getYtMax(){return Math.max(0,yt.scrollWidth-stage.clientWidth+20)}
 
 function updateYtUI(){
   if(ytExpanded)return;
