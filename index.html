@@ -4,40 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عبدالرحمن | مونتير فيديو وموشن جرافيك</title>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070414;--panel:#181238cc;--ink:#f5f2ff;--mute:#b9b0dd;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
+:root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#2a1c6b,transparent 60%),var(--bg);min-height:100vh;overflow-x:hidden}
 main,header,footer{width:min(1440px,95vw);margin:auto;padding:16px 24px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:#120d2bb3;border:1px solid var(--line);backdrop-filter:blur(10px);position:sticky;top:12px;z-index:20}
-nav b{font-weight:800;letter-spacing:.3px}
-nav a{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font-size:.9rem;transition:.25s}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-radius:14px;background:#120d2bc2;border:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:12px;z-index:20}
+nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+nav b::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--t))}
+nav a{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font-size:.88rem;transition:.25s}
 nav a:hover{border-color:var(--t);color:var(--t)}
 a{color:inherit;text-decoration:none}
-.hero{padding:36px 0 18px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#7c5cff22;border:1px solid #7c5cff66;color:var(--t);font-weight:500;font-size:.88rem;margin-bottom:10px}
-.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t);box-shadow:0 0 10px var(--t)}
-h1{font-size:clamp(2.1rem,5.4vw,4.1rem);font-weight:800;line-height:1.22;max-width:18ch;background:linear-gradient(135deg,#fff 20%,#d8cfff 65%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:var(--mute);max-width:68ch;margin-top:10px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--p),#ff7a59);color:#170511;font-weight:800;padding:10px 22px;border-radius:10px;transition:.25s;box-shadow:0 10px 28px #ff4d8d33}
+
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;padding:34px 0 18px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#7c5cff22;border:1px solid #7c5cff66;color:var(--t);font-weight:500;font-size:.86rem;margin-bottom:12px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 10px var(--t)}
+h1{font-size:clamp(2.1rem,4.9vw,3.9rem);font-weight:800;line-height:1.2;max-width:17ch;background:linear-gradient(135deg,#fff 25%,#dcd2ff 65%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--mute);max-width:64ch;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--p),#ff7a59);color:#170511;font-weight:800;padding:10px 22px;border-radius:10px;transition:.25s;box-shadow:0 10px 26px #ff4d8d33}
 .btn:hover{transform:translateY(-2px)}
-.btn.alt{background:linear-gradient(135deg,var(--t),#6ef3e8);color:#041a18;box-shadow:0 10px 28px #19d3c533}
-.tl{direction:ltr;position:relative;margin-top:24px;background:#0b0820cc;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;overflow:hidden}
-.tr{display:flex;gap:5px;height:22px}.tr i{border-radius:5px;background:var(--v)}
+.btn.alt{background:linear-gradient(135deg,var(--t),#6ef3e8);color:#041a18;box-shadow:0 10px 26px #19d3c533}
+
+.hero-card{background:linear-gradient(160deg,#1d1546cc,#0e0a24d9);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);display:grid;gap:14px;box-shadow:0 20px 50px #00000055}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#ffffff08;border:1px solid #ffffff14;border-radius:12px;padding:12px}
+.stat strong{display:block;font-size:1.35rem;font-weight:800;color:#fff}
+.stat span{font-size:.8rem;color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:7px}
+.stack i{font-style:normal;font-size:.8rem;padding:5px 10px;border-radius:8px;background:#7c5cff24;border:1px solid #7c5cff55;color:#e5deff}
+
+.tl{grid-column:1/-1;direction:ltr;position:relative;margin-top:6px;background:#0b0820cc;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;overflow:hidden}
+.tr{display:flex;gap:5px;height:20px}.tr i{border-radius:5px;background:var(--v)}
 .tr i:nth-child(2n){background:var(--p)}.tr i:nth-child(3n){background:var(--t)}.tr:last-child i{background:repeating-linear-gradient(90deg,var(--a) 0 2px,#ffb02033 2px 5px)}
 .head{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px #fff;animation:play 9s linear infinite}
 @keyframes play{from{left:0}to{left:100%}}
-h2{font-size:1.55rem;font-weight:800;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+
+h2{font-size:1.5rem;font-weight:800;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--v),var(--t));transform:rotate(45deg)}
-.services{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.services li{background:var(--panel);border:1px solid var(--line);padding:10px 16px;border-radius:10px;border-inline-start:4px solid var(--v);backdrop-filter:blur(8px);transition:.25s;font-size:.95rem}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.services li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;border-inline-start:4px solid var(--v);backdrop-filter:blur(8px);transition:.25s;font-size:.93rem}
 .services li:nth-child(2n){border-inline-start-color:var(--p)}.services li:nth-child(3n){border-inline-start-color:var(--t)}
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
-.pan-stage{position:relative;overflow:hidden;border-radius:16px;padding:12px 4px;background:linear-gradient(90deg,#070414 0%,transparent 5%,transparent 95%,#070414 100%)}
+
+.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:14px 6px;background:linear-gradient(90deg,#070414 0%,transparent 5%,transparent 95%,#070414 100%)}
 .pan-track{display:flex;gap:16px;will-change:transform;width:max-content;touch-action:pan-y}
-.card{flex:0 0 clamp(270px,24vw,340px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;transition:transform .2s ease-out,box-shadow .25s,border-color .25s;backdrop-filter:blur(8px)}
+.card{flex:0 0 clamp(275px,24vw,345px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;transition:transform .2s ease-out,box-shadow .25s,border-color .25s;backdrop-filter:blur(8px)}
 .card:hover{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 16px 36px #7c5cff88;z-index:2}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px at var(--x,50%) var(--y,50%),#ffffff36,transparent 70%)}
 .card:hover::after{opacity:1}
@@ -47,24 +60,33 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .th span{position:relative;background:#09051acc;border:1px solid #ffffff44;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-size:1.1rem;transition:.25s}
 .card:hover .th span{transform:scale(1.14);background:var(--p);color:#170511;border-color:transparent}
 .card b{display:block;padding:11px 14px;font-weight:500;font-size:.93rem}
-.hint{margin-top:6px;font-size:.84rem;color:var(--mute)}
-.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.soon div{border:1.5px dashed #7c5cff88;border-radius:14px;display:grid;place-items:center;color:var(--mute);background:#18123880;transition:.25s;font-size:.95rem}
+
+.bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.hint{font-size:.83rem;color:var(--mute);margin:0}
+.meter{flex:0 0 min(220px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
+.meter i{display:block;height:100%;width:25%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
+
+.soon{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px}
+.soon div{border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);transition:.25s;font-size:.92rem;position:relative;overflow:hidden}
+.soon div::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#7c5cff2b,transparent 70%);pointer-events:none}
 .soon div:hover{border-color:var(--t);color:var(--ink);transform:translateY(-2px)}
-.reels div{aspect-ratio:9/16;max-height:240px}.pod div{aspect-ratio:16/9;max-height:190px}
+.reels div{aspect-ratio:9/16;max-height:230px}.pod div{aspect-ratio:16/9;max-height:185px}
+
 dialog{margin:auto;width:min(920px,94vw);background:#070414;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
 dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 dialog button{width:100%;padding:12px;font:inherit;font-weight:500;background:#181238;color:var(--ink);border:0;border-top:1px solid var(--line);cursor:pointer}
 dialog button:hover{background:#251c54}
 a:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-footer{text-align:center;padding-block:42px}
+
+footer{text-align:center;padding-block:40px;margin-top:24px;border-top:1px solid var(--line)}
 footer h2{justify-content:center;margin-top:0}
 footer .btn{margin-inline:6px}
 #space,.neb{position:fixed;pointer-events:none}
 #space{inset:0;width:100%;height:100%;z-index:-1}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
-@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:78vw}}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+@media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:78vw}.soon{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.head{animation:none;left:40%}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -72,13 +94,24 @@ footer .btn{margin-inline:6px}
 <header>
   <nav><b>عبدالرحمن</b><a href="#contact">تواصل معايا</a></nav>
   <div class="hero">
-    <div class="badge">مونتير فيديو وموشن جرافيك</div>
-    <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
-    <p>أكتر من 5 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.</p>
-    <div class="actions">
-      <a class="btn" href="#work">شوف شغلي</a>
-      <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك</a>
+    <div>
+      <div class="badge">مونتير فيديو وموشن جرافيك</div>
+      <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
+      <p>أكتر من 5 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.</p>
+      <div class="actions">
+        <a class="btn" href="#work">شوف شغلي</a>
+        <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك</a>
+      </div>
     </div>
+    <aside class="hero-card" aria-label="ملخص الخبرة">
+      <div class="stats">
+        <div class="stat"><strong>+5</strong><span>سنوات خبرة</span></div>
+        <div class="stat"><strong>4K / 60fps</strong><span>جودة التسليم</span></div>
+      </div>
+      <div class="stack">
+        <i>Premiere Pro</i><i>After Effects</i><i>Motion Graphics</i><i>Color & Sound</i>
+      </div>
+    </aside>
     <div class="tl" aria-hidden="true">
       <div class="tr"><i style="flex:3"></i><i style="flex:2"></i><i style="flex:4"></i><i style="flex:1"></i><i style="flex:3"></i></div>
       <div class="tr"><i style="flex:1"></i><i style="flex:5"></i><i style="flex:2"></i><i style="flex:4"></i></div>
@@ -101,7 +134,10 @@ footer .btn{margin-inline:6px}
   <div class="pan-stage" id="stage">
     <div class="pan-track" id="yt"></div>
   </div>
-  <div class="hint">حرّك الماوس يمين وشمال للتنقل بين الفيديوهات، واضغط على أي كارت للمشاهدة.</div>
+  <div class="bar-wrap">
+    <div class="hint">حرّك الماوس يمين وشمال للتنقل بين الفيديوهات، واضغط على أي كارت للمشاهدة.</div>
+    <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+  </div>
 
   <h2>ريلز</h2>
   <div class="soon reels"><div>قريبًا</div><div>قريبًا</div><div>قريبًا</div></div>
@@ -123,7 +159,7 @@ const videos=[
  ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك'],
  ['I-20HZDdsRM','درس للشيخ أمجد سمير']
 ];
-const stage=document.getElementById('stage'),yt=document.getElementById('yt'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
+const stage=document.getElementById('stage'),yt=document.getElementById('yt'),meterBar=document.getElementById('meterBar'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
 
 videos.forEach(([id,title])=>{
   const btn=document.createElement('button');
@@ -147,9 +183,12 @@ function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
 function updatePan(){
   const maxOffset=Math.max(0,yt.scrollWidth-stage.clientWidth);
   if(maxOffset===0){yt.style.transform='translate3d(0,0,0)';return}
-  currentRatio+=(targetRatio-currentRatio)*.08;
-  const offset=(currentRatio-.5)*2*maxOffset;
+  currentRatio+=(targetRatio-currentRatio)*.09;
+  // نسبة 0 = أقصى اليسار، نسبة 1 = أقصى اليمين (مضبوطة على RTL بدون عكس)
+  const offset=(.5-currentRatio)*2*maxOffset;
   yt.style.transform=`translate3d(${offset.toFixed(1)}px,0,0)`;
+  const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
+  meterBar.style.transform=`translateX(${(-currentRatio*meterMax).toFixed(1)}px)`;
   if(!still)requestAnimationFrame(updatePan);
 }
 
@@ -165,7 +204,7 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{
   if(!dragging)return;
   const maxOffset=Math.max(1,yt.scrollWidth-stage.clientWidth);
-  targetRatio=clamp(dragStartRatio+(e.clientX-dragStartX)/maxOffset,0,1);
+  targetRatio=clamp(dragStartRatio-(e.clientX-dragStartX)/maxOffset,0,1);
 });
 stage.addEventListener('pointerup',()=>dragging=false);
 stage.addEventListener('pointercancel',()=>dragging=false);
