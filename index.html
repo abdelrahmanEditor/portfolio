@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عبدالرحمن | مونتير فيديو وموشن جرافيك</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
-<link rel="apple-touch-icon" href="./favicon.png">
-<link rel="shortcut icon" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=3">
+<link rel="apple-touch-icon" href="./favicon.png?v=3">
+<link rel="shortcut icon" href="./favicon.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
@@ -33,7 +33,16 @@ p{color:var(--mute);max-width:64ch;margin-top:10px}
 .btn.alt{background:linear-gradient(135deg,var(--t),#6ef3e8);color:#041a18;box-shadow:0 10px 26px #19d3c533}
 .btn.ghost{background:#ffffff12;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 
-.hero-card{background:linear-gradient(160deg,#1d1546cc,#0e0a24d9);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);display:grid;gap:14px;box-shadow:0 20px 50px #00000055}
+.hero-card{background:linear-gradient(160deg,#1d1546cc,#0e0a24d9);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);display:grid;gap:14px;box-shadow:0 20px 50px #00000055;position:relative;overflow:hidden}
+.motion-rig{position:relative;height:78px;border-radius:12px;background:#09051bcc;border:1px solid #ffffff1a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.orbit-ring{position:absolute;width:128px;height:128px;border-radius:50%;border:1px dashed #19d3c566;animation:spinSlow 18s linear infinite}
+.orbit-ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--p);box-shadow:0 0 12px var(--p);transform:translateX(-50%)}
+.eq-bars{position:relative;z-index:2;display:flex;align-items:flex-end;gap:5px;height:36px}
+.eq-bars i{display:block;width:4px;height:100%;border-radius:999px;background:linear-gradient(180deg,var(--t),var(--v),var(--p));transform-origin:bottom;animation:eqPulse 1.2s ease-in-out infinite}
+.eq-bars i:nth-child(2n){animation-delay:.18s}.eq-bars i:nth-child(3n){animation-delay:.37s}.eq-bars i:nth-child(4n){animation-delay:.55s}.eq-bars i:nth-child(5n){animation-delay:.72s}
+@keyframes eqPulse{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:#ffffff08;border:1px solid #ffffff14;border-radius:12px;padding:12px}
 .stat strong{display:block;font-size:1.35rem;font-weight:800;color:#fff}
@@ -89,10 +98,18 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .card b{font-weight:600;font-size:.93rem;line-height:1.45}
 .card em{font-style:normal;font-size:.74rem;padding:3px 8px;border-radius:999px;background:#ffffff14;color:var(--t);flex:none}
 
-.bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+.bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px;flex-wrap:wrap}
 .hint{font-size:.83rem;color:var(--mute);margin:0}
 .meter{flex:0 0 min(240px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
 .meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
+
+.section-footer{display:flex;justify-content:center;margin-top:14px}
+.view-all-btn{padding:9px 22px;border-radius:999px;border:1px solid #ffffff30;background:#150f33c4;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.view-all-btn:hover{border-color:var(--t);color:var(--t);transform:translateY(-2px)}
+
+.is-expanded-grid .pan-stage{overflow:visible;mask-image:none;-webkit-mask-image:none}
+.is-expanded-grid .pan-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));width:100%;transform:none!important;cursor:default}
+.is-expanded-grid .rail-arrow,.is-expanded-grid .bar-wrap{display:none}
 
 .reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
 .reels-rail.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%)}
@@ -100,6 +117,8 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .reels-rail.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%)}
 .reels-rail::-webkit-scrollbar{height:6px}
 .reels-rail::-webkit-scrollbar-thumb{background:#7c5cff66;border-radius:999px}
+.is-expanded-grid .reels-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));overflow:visible;mask-image:none;-webkit-mask-image:none}
+.is-expanded-grid .reel-slide{aspect-ratio:9/15}
 .reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s}
 .reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
@@ -142,13 +161,13 @@ footer .btn{margin-inline:6px}
 .neb{inset:-10%;z-index:-2;background:radial-gradient(40vw 32vw at 82% 20%,#7c5cff55,transparent 70%),radial-gradient(36vw 30vw at 14% 62%,#ff4d8d33,transparent 70%),radial-gradient(42vw 30vw at 68% 88%,#19d3c533,transparent 70%)}
 @media(max-width:960px){.hero{grid-template-columns:1fr}}
 @media(max-width:720px){main,header,footer{padding:14px 14px}.card{flex-basis:80vw}.reel-slide{flex-basis:66vw}.rail-arrow{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){.head{animation:none;left:40%}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.head,.orbit-ring,.eq-bars i{animation:none}.card:hover,.reel-slide:hover,.pod-card:hover{animation:none;transform:scale(1.03)}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <nav>
-    <b><img class="nav-logo" src="./favicon.png" alt="Boda Logo" onerror="this.remove()">عبدالرحمن</b>
+    <b><img class="nav-logo" src="./favicon.png?v=3" alt="Boda Logo">عبدالرحمن</b>
     <div class="nav-actions">
       <button type="button" id="toggleStudio" hidden>+ إضافة فيديو</button>
       <a href="#contact">تواصل معايا</a>
@@ -165,6 +184,12 @@ footer .btn{margin-inline:6px}
       </div>
     </div>
     <aside class="hero-card" aria-label="ملخص الخبرة">
+      <div class="motion-rig" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="eq-bars">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
       <div class="stats">
         <div class="stat"><strong>+5</strong><span>سنوات خبرة</span></div>
         <div class="stat"><strong>4K / 60fps</strong><span>جودة التسليم</span></div>
@@ -191,28 +216,43 @@ footer .btn{margin-inline:6px}
     <li>تصدير جاهز للسوشيال ميديا</li>
   </ul>
 
-  <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
-  <div class="rail-wrap">
-    <button type="button" class="rail-arrow prev" id="ytPrev" aria-label="السابق">→</button>
-    <button type="button" class="rail-arrow next" id="ytNext" aria-label="التالي">←</button>
-    <div class="pan-stage" id="stage">
-      <div class="pan-track" id="yt"></div>
+  <section id="ytSection">
+    <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
+    <div class="rail-wrap">
+      <button type="button" class="rail-arrow prev" id="ytPrev" aria-label="السابق">→</button>
+      <button type="button" class="rail-arrow next" id="ytNext" aria-label="التالي">←</button>
+      <div class="pan-stage" id="stage">
+        <div class="pan-track" id="yt"></div>
+      </div>
     </div>
-  </div>
-  <div class="bar-wrap">
-    <div class="hint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
-    <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
-  </div>
+    <div class="bar-wrap">
+      <div class="hint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
+      <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+    </div>
+    <div class="section-footer">
+      <button type="button" class="view-all-btn" id="ytAllBtn">عرض الكل</button>
+    </div>
+  </section>
 
-  <h2>ريلز وشورتس</h2>
-  <div class="rail-wrap">
-    <button type="button" class="rail-arrow prev" id="reelsPrev" aria-label="السابق">→</button>
-    <button type="button" class="rail-arrow next" id="reelsNext" aria-label="التالي">←</button>
-    <div class="reels-rail" id="reels"></div>
-  </div>
+  <section id="reelsSection">
+    <h2>ريلز وشورتس</h2>
+    <div class="rail-wrap">
+      <button type="button" class="rail-arrow prev" id="reelsPrev" aria-label="السابق">→</button>
+      <button type="button" class="rail-arrow next" id="reelsNext" aria-label="التالي">←</button>
+      <div class="reels-rail" id="reels"></div>
+    </div>
+    <div class="section-footer">
+      <button type="button" class="view-all-btn" id="reelsAllBtn">عرض كل الريلز</button>
+    </div>
+  </section>
 
-  <h2>بودكاست</h2>
-  <div class="pod-grid" id="podcasts"></div>
+  <section id="podSection">
+    <h2>بودكاست</h2>
+    <div class="pod-grid" id="podcasts"></div>
+    <div class="section-footer">
+      <button type="button" class="view-all-btn" id="podAllBtn">عرض الكل</button>
+    </div>
+  </section>
 
   <section class="studio-panel" id="studio" aria-label="إدارة الفيديوهات">
     <div>
@@ -247,7 +287,7 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v8';
+const STORAGE_KEY='abdo_portfolio_v9';
 const STUDIO_KEY='BODA2026';
 const defaultVideos=[
  ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
@@ -290,15 +330,15 @@ const stage=document.getElementById('stage'),yt=document.getElementById('yt'),re
 const studio=document.getElementById('studio'),toggleStudioBtn=document.getElementById('toggleStudio'),jsonOut=document.getElementById('jsonOut'),studioStatus=document.getElementById('studioStatus');
 const ytPrev=document.getElementById('ytPrev'),ytNext=document.getElementById('ytNext'),reelsPrev=document.getElementById('reelsPrev'),reelsNext=document.getElementById('reelsNext');
 
+const ytSection=document.getElementById('ytSection'),reelsSection=document.getElementById('reelsSection'),podSection=document.getElementById('podSection');
+const ytAllBtn=document.getElementById('ytAllBtn'),reelsAllBtn=document.getElementById('reelsAllBtn'),podAllBtn=document.getElementById('podAllBtn');
+let ytExpanded=false,reelsExpanded=false,podExpanded=false;
+
 function isOwner(){
   const q=new URLSearchParams(location.search).get('studio');
-  if(q===STUDIO_KEY){
-    try{sessionStorage.setItem('boda_owner','1')}catch(_){}
-    return true;
-  }
+  if(q===STUDIO_KEY){try{sessionStorage.setItem('boda_owner','1')}catch(_){}return true;}
   try{return sessionStorage.getItem('boda_owner')==='1'}catch(_){return false}
 }
-
 function syncOwnerUI(){
   const owner=isOwner();
   toggleStudioBtn.hidden=!owner;
@@ -311,18 +351,11 @@ addEventListener('keydown',e=>{
     const pass=prompt('أدخل كود الإدارة:');
     if(pass===STUDIO_KEY){
       try{sessionStorage.setItem('boda_owner','1')}catch(_){}
-      syncOwnerUI();
-      studio.classList.add('open');
-      studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+      syncOwnerUI();studio.classList.add('open');studio.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
   }
 });
-
-document.getElementById('lockStudio').onclick=()=>{
-  try{sessionStorage.removeItem('boda_owner')}catch(_){}
-  studio.classList.remove('open');
-  syncOwnerUI();
-};
+document.getElementById('lockStudio').onclick=()=>{try{sessionStorage.removeItem('boda_owner')}catch(_){}studio.classList.remove('open');syncOwnerUI();};
 
 function extractId(raw){
   const s=String(raw||'').trim();
@@ -380,25 +413,44 @@ function render(){
   });
 
   podEl.innerHTML='';
-  state.podcasts.forEach(([id,title,tag])=>{
+  const podsToShow=podExpanded?state.podcasts:state.podcasts.slice(0,3);
+  podsToShow.forEach(([id,title,tag])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='pod-card';
     btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag||'بودكاست'}</em></div>`;
     btn.onclick=()=>openVideo(id,title,false);
     podEl.append(btn);
   });
-  for(let i=state.podcasts.length;i<3;i++){
-    const box=document.createElement('div');
-    box.className='soon-box';
-    box.textContent='حلقة جديدة قريبًا';
-    podEl.append(box);
+  if(!podExpanded){
+    for(let i=podsToShow.length;i<3;i++){
+      const box=document.createElement('div');
+      box.className='soon-box';
+      box.textContent='حلقة جديدة قريبًا';
+      podEl.append(box);
+    }
   }
+  podAllBtn.hidden=state.podcasts.length<=3&&!podExpanded;
+  podAllBtn.textContent=podExpanded?'إخفاء الزيادة':'عرض الكل';
 
   jsonOut.value=JSON.stringify(state,null,2);
   bindCardTilt();
   updateYtUI();
   updateReelsUI();
 }
+
+ytAllBtn.onclick=()=>{
+  ytExpanded=!ytExpanded;
+  ytSection.classList.toggle('is-expanded-grid',ytExpanded);
+  ytAllBtn.textContent=ytExpanded?'عرض كشريط متحرك':'عرض الكل';
+  if(!ytExpanded)updateYtUI();
+};
+reelsAllBtn.onclick=()=>{
+  reelsExpanded=!reelsExpanded;
+  reelsSection.classList.toggle('is-expanded-grid',reelsExpanded);
+  reelsAllBtn.textContent=reelsExpanded?'عرض كشريط متحرك':'عرض كل الريلز';
+  if(!reelsExpanded)updateReelsUI();
+};
+podAllBtn.onclick=()=>{podExpanded=!podExpanded;render()};
 
 function save(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}
@@ -419,50 +471,35 @@ document.getElementById('addForm').onsubmit=e=>{
   const title=document.getElementById('titleInput').value.trim();
   const tag=document.getElementById('tagInput').value.trim();
   if(!id){studioStatus.textContent='تأكد من رابط يوتيوب أو الـ ID (11 حرف).';return;}
-  if(kind==='short'){
-    state.reels.unshift({id,title,note:tag||'Shorts'});
-  }else if(kind==='podcast'){
-    state.podcasts.unshift([id,title,tag||'بودكاست']);
-  }else{
-    state.videos.unshift([id,title,tag||'مونتاج']);
-  }
-  save();
-  e.target.reset();
-  studioStatus.textContent='تمت الإضافة وحفظها على المتصفح.';
+  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts'});
+  else if(kind==='podcast')state.podcasts.unshift([id,title,tag||'بودكاست']);
+  else state.videos.unshift([id,title,tag||'مونتاج']);
+  save();e.target.reset();studioStatus.textContent='تمت الإضافة وحفظها على المتصفح.';
 };
 
 document.getElementById('copyJson').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(jsonOut.value);
-    studioStatus.textContent='تم نسخ JSON بنجاح.';
-  }catch(_){
-    jsonOut.select();document.execCommand('copy');
-    studioStatus.textContent='تم تحديد/نسخ JSON.';
-  }
+  try{await navigator.clipboard.writeText(jsonOut.value);studioStatus.textContent='تم نسخ JSON بنجاح.';}
+  catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent='تم تحديد/نسخ JSON.';}
 };
-
 document.getElementById('resetData').onclick=()=>{
   localStorage.removeItem(STORAGE_KEY);
   state={videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts]};
-  render();
-  studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
+  render();studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
 };
-
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short')};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ytOffset=0,dragging=false,dragStartX=0,dragStartOffset=0;
-
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
 function getYtMax(){return Math.max(0,yt.scrollWidth-stage.clientWidth)}
 
 function updateYtUI(){
+  if(ytExpanded)return;
   const max=getYtMax();
   ytOffset=clamp(ytOffset,-max,0);
   yt.style.transform=`translate3d(${ytOffset.toFixed(1)}px,0,0)`;
-  const atStart=ytOffset>=-2;
-  const atEnd=max===0||ytOffset<=-max+2;
+  const atStart=ytOffset>=-2,atEnd=max===0||ytOffset<=-max+2;
   ytPrev.classList.toggle('is-hidden',atStart);
   ytNext.classList.toggle('is-hidden',atEnd);
   applyFade(stage,atStart,atEnd,max>0);
@@ -472,10 +509,10 @@ function updateYtUI(){
 }
 
 function updateReelsUI(){
+  if(reelsExpanded)return;
   const max=Math.max(0,reelsEl.scrollWidth-reelsEl.clientWidth);
   const cur=Math.abs(reelsEl.scrollLeft);
-  const atStart=cur<=4;
-  const atEnd=max===0||cur>=max-4;
+  const atStart=cur<=4,atEnd=max===0||cur>=max-4;
   reelsPrev.classList.toggle('is-hidden',atStart);
   reelsNext.classList.toggle('is-hidden',atEnd);
   applyFade(reelsEl,atStart,atEnd,max>0);
@@ -488,19 +525,17 @@ reelsNext.onclick=()=>{reelsEl.scrollBy({left:-340,behavior:'smooth'})};
 reelsEl.addEventListener('scroll',updateReelsUI,{passive:true});
 
 stage.addEventListener('pointerdown',e=>{
-  dragging=true;didDrag=false;dragStartX=e.clientX;dragStartOffset=ytOffset;
-  yt.classList.add('dragging');
+  if(ytExpanded)return;
+  dragging=true;didDrag=false;dragStartX=e.clientX;dragStartOffset=ytOffset;yt.classList.add('dragging');
 });
 addEventListener('pointermove',e=>{
   if(!dragging)return;
   const dx=e.clientX-dragStartX;
   if(Math.abs(dx)>6)didDrag=true;
-  ytOffset=clamp(dragStartOffset+dx,-getYtMax(),0);
-  updateYtUI();
+  ytOffset=clamp(dragStartOffset+dx,-getYtMax(),0);updateYtUI();
 });
 addEventListener('pointerup',()=>{dragging=false;yt.classList.remove('dragging')});
 addEventListener('pointercancel',()=>{dragging=false;yt.classList.remove('dragging')});
-
 addEventListener('resize',()=>{updateYtUI();updateReelsUI()});
 render();
 
