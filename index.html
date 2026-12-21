@@ -67,6 +67,16 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .services li:nth-child(2n){border-inline-start-color:var(--p)}.services li:nth-child(3n){border-inline-start-color:var(--t)}
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
 
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;padding-top:4px}
+.review-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px);display:grid;gap:10px;transition:transform .25s,border-color .25s}
+.review-card:hover{transform:translateY(-3px);border-color:#ffffff3d}
+.review-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stars{color:var(--a);letter-spacing:1px;font-size:.95rem}
+.score{font-size:.76rem;color:var(--t);background:#19d3c51a;border:1px solid #19d3c544;padding:2px 8px;border-radius:999px}
+.review-card p{margin:0;font-size:.9rem;color:#eae5ff;line-height:1.65}
+.reviewer strong{display:block;font-size:.93rem;font-weight:700;color:#fff}
+.reviewer span{font-size:.78rem;color:var(--mute)}
+
 .rail-wrap{position:relative}
 .rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:opacity .25s,transform .2s,border-color .2s,background .2s}
 .rail-arrow:hover{border-color:var(--t);color:var(--t);background:#17103de6;transform:translateY(-50%) scale(1.08)}
@@ -207,6 +217,11 @@ footer .btn{margin-inline:6px}
   <h2 id="servicesTitle">خدماتي</h2>
   <ul class="services" id="servicesList"></ul>
 
+  <section id="reviewsSection">
+    <h2 id="reviewsTitle">آراء العملاء</h2>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </section>
+
   <section id="ytSection">
     <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
     <div class="rail-wrap">
@@ -278,9 +293,47 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v14';
+const STORAGE_KEY='abdo_portfolio_v15';
 const LANG_KEY='abdo_portfolio_lang';
 const STUDIO_KEY='BODA2026';
+
+const reviews=[
+  {
+    name:'زياد فؤاد',nameEn:'Ziad Fouad',
+    role:'صانع محتوى تقني',roleEn:'Tech Content Creator',
+    rating:5,
+    comment:'فهم الفكرة من أول مرة، وضبط إيقاع المونتاج والـ thumbnails بحيث الحلقة تفضل ماسكة المشاهد للآخر.',
+    commentEn:'Grasped the brief right away and nailed the pacing and thumbnails so viewers stay hooked till the end.'
+  },
+  {
+    name:'م. طارق المنصور',nameEn:'Eng. Tariq Al-Mansoor',
+    role:'متجر إلكتروني',roleEn:'E-Commerce Owner',
+    rating:5,
+    comment:'الريلز طلعت نضيفة وسريعة في التعديلات، والتسليم كان قبل الميعاد المتفق عليه.',
+    commentEn:'Clean reels, fast revisions, and delivery ahead of the agreed deadline.'
+  },
+  {
+    name:'سارة العتيبي',nameEn:'Sara Al-Otaibi',
+    role:'براند عناية',roleEn:'Skincare Brand',
+    rating:4,
+    comment:'الشغل ممتاز والألوان متناسقة جداً مع هوية البراند، احتجنا تعديل بسيط في المقدمة واتعمل فوراً.',
+    commentEn:'Great work and cohesive colors matching our brand identity; a minor intro tweak was done immediately.'
+  },
+  {
+    name:'كريم حلمي',nameEn:'Karim Helmy',
+    role:'مقدم بودكاست',roleEn:'Podcast Host',
+    rating:5,
+    comment:'عالج الصوت والمقاطع الطويلة باحترافية، والحلقة بقت أسهل بكتير في المشاهدة والمشاركة.',
+    commentEn:'Handled audio cleanup and long cuts professionally, making episodes much easier to watch and share.'
+  },
+  {
+    name:'أحمد الدوسري',nameEn:'Ahmed Al-Dosari',
+    role:'إعلانات سوشيال',roleEn:'Social Ads',
+    rating:4,
+    comment:'إحساسه بالـ pacing والانتقالات قوي، خصوصاً في الفيديوهات القصيرة اللي محتاجة خطف عين في أول ثانيتين.',
+    commentEn:'Strong sense of pacing and transitions, especially in short-form ads that need a 2-second hook.'
+  }
+];
 
 const i18n={
   ar:{
@@ -294,6 +347,7 @@ const i18n={
     statExp:'سنوات خبرة',statQual:'جودة التسليم',
     servicesTitle:'خدماتي',
     services:['مونتاج فيديو احترافي','موشن جرافيك بسيط وجذاب','تحسين الألوان والصوت','نصوص ومؤثرات بصرية حديثة','تصدير جاهز للسوشيال ميديا'],
+    reviewsTitle:'آراء العملاء',
     work:'فيديوهات يوتيوب الطويلة',
     ytHint:'اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.',
     viewAll:'عرض الكل',showRail:'عرض كشريط متحرك',
@@ -321,6 +375,7 @@ const i18n={
     statExp:'Years Experience',statQual:'Delivery Quality',
     servicesTitle:'Services',
     services:['Pro Video Editing','Clean Motion Graphics','Color & Audio Polish','Modern Kinetic Captions','Social-Ready Exports'],
+    reviewsTitle:'Client Reviews',
     work:'YouTube Long-Form',
     ytHint:'Scroll or use the arrows to browse, and click any card to watch.',
     viewAll:'View All',showRail:'Rail View',
@@ -385,6 +440,25 @@ const ytSection=document.getElementById('ytSection'),reelsSection=document.getEl
 const ytAllBtn=document.getElementById('ytAllBtn'),reelsAllBtn=document.getElementById('reelsAllBtn'),podAllBtn=document.getElementById('podAllBtn');
 let ytExpanded=false,reelsExpanded=false,podExpanded=false;
 
+function renderReviews(){
+  const isEn=currentLang==='en';
+  const grid=document.getElementById('reviewsGrid');
+  grid.innerHTML=reviews.map(r=>{
+    const stars='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+    const name=isEn?r.nameEn:r.name;
+    const role=isEn?r.roleEn:r.role;
+    const comment=isEn?r.commentEn:r.comment;
+    return `<article class="review-card">
+      <div class="review-top">
+        <div class="stars" aria-label="${r.rating} out of 5">${stars}</div>
+        <span class="score">${r.rating}/5</span>
+      </div>
+      <p>"${comment}"</p>
+      <div class="reviewer"><strong>${name}</strong><span>${role}</span></div>
+    </article>`;
+  }).join('');
+}
+
 function applyLanguage(){
   const t=i18n[currentLang];
   document.documentElement.lang=t.lang;
@@ -402,6 +476,8 @@ function applyLanguage(){
   document.getElementById('statQual').textContent=t.statQual;
   document.getElementById('servicesTitle').textContent=t.servicesTitle;
   document.getElementById('servicesList').innerHTML=t.services.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('reviewsTitle').textContent=t.reviewsTitle;
+  renderReviews();
   document.getElementById('work').textContent=t.work;
   document.getElementById('ytHint').textContent=t.ytHint;
   document.getElementById('reelsTitle').textContent=t.reelsTitle;
