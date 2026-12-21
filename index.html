@@ -67,16 +67,6 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .services li:nth-child(2n){border-inline-start-color:var(--p)}.services li:nth-child(3n){border-inline-start-color:var(--t)}
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
 
-.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;padding-top:4px}
-.review-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px);display:grid;gap:10px;transition:transform .25s,border-color .25s}
-.review-card:hover{transform:translateY(-3px);border-color:#ffffff3d}
-.review-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stars{color:var(--a);letter-spacing:1px;font-size:.95rem}
-.score{font-size:.76rem;color:var(--t);background:#19d3c51a;border:1px solid #19d3c544;padding:2px 8px;border-radius:999px}
-.review-card p{margin:0;font-size:.9rem;color:#eae5ff;line-height:1.65}
-.reviewer strong{display:block;font-size:.93rem;font-weight:700;color:#fff}
-.reviewer span{font-size:.78rem;color:var(--mute)}
-
 .rail-wrap{position:relative}
 .rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:opacity .25s,transform .2s,border-color .2s,background .2s}
 .rail-arrow:hover{border-color:var(--t);color:var(--t);background:#17103de6;transform:translateY(-50%) scale(1.08)}
@@ -108,7 +98,7 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .bar-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px;flex-wrap:wrap}
 .hint{font-size:.83rem;color:var(--mute);margin:0}
 .meter{flex:0 0 min(240px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
-.meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));will-change:margin-inline-start;transition:margin .12s linear}
+.meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
 
 .section-footer{display:flex;justify-content:center;margin-top:14px}
 .view-all-btn{padding:9px 22px;border-radius:999px;border:1px solid #ffffff30;background:#150f33c4;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px}
@@ -217,11 +207,6 @@ footer .btn{margin-inline:6px}
   <h2 id="servicesTitle">خدماتي</h2>
   <ul class="services" id="servicesList"></ul>
 
-  <section id="reviewsSection">
-    <h2 id="reviewsTitle">آراء العملاء</h2>
-    <div class="reviews-grid" id="reviewsGrid"></div>
-  </section>
-
   <section id="ytSection">
     <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
     <div class="rail-wrap">
@@ -293,21 +278,65 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v16';
+const STORAGE_KEY='abdo_portfolio_v14';
 const LANG_KEY='abdo_portfolio_lang';
 const STUDIO_KEY='BODA2026';
 
-const reviews=[
-  {name:'زياد فؤاد',nameEn:'Ziad Fouad',role:'صانع محتوى تقني',roleEn:'Tech Content Creator',rating:5,comment:'فهم الفكرة من أول مرة، وضبط إيقاع المونتاج والـ thumbnails بحيث الحلقة تفضل ماسكة المشاهد للآخر.',commentEn:'Grasped the brief right away and nailed the pacing and thumbnails so viewers stay hooked till the end.'},
-  {name:'م. طارق المنصور',nameEn:'Eng. Tariq Al-Mansoor',role:'متجر إلكتروني',roleEn:'E-Commerce Owner',rating:5,comment:'الريلز طلعت نضيفة وسريعة في التعديلات، والتسليم كان قبل الميعاد المتفق عليه.',commentEn:'Clean reels, fast revisions, and delivery ahead of the agreed deadline.'},
-  {name:'سارة العتيبي',nameEn:'Sara Al-Otaibi',role:'براند عناية',roleEn:'Skincare Brand',rating:4,comment:'الشغل ممتاز والألوان متناسقة جداً مع هوية البراند، احتجنا تعديل بسيط في المقدمة واتعمل فوراً.',commentEn:'Great work and cohesive colors matching our brand identity; a minor intro tweak was done immediately.'},
-  {name:'كريم حلمي',nameEn:'Karim Helmy',role:'مقدم بودكاست',roleEn:'Podcast Host',rating:5,comment:'عالج الصوت والمقاطع الطويلة باحترافية، والحلقة بقت أسهل بكتير في المشاهدة والمشاركة.',commentEn:'Handled audio cleanup and long cuts professionally, making episodes much easier to watch and share.'},
-  {name:'أحمد الدوسري',nameEn:'Ahmed Al-Dosari',role:'إعلانات سوشيال',roleEn:'Social Ads',rating:4,comment:'إحساسه بالـ pacing والانتقالات قوي، خصوصاً في الفيديوهات القصيرة اللي محتاجة خطف عين في أول ثانيتين.',commentEn:'Strong sense of pacing and transitions, especially in short-form ads that need a 2-second hook.'}
-];
-
 const i18n={
-  ar:{lang:'ar',dir:'rtl',toggle:'EN',pageTitle:'عبدالرحمن | مونتير فيديو وموشن جرافيك',brand:'عبدالرحمن',navContact:'تواصل معايا',badge:'مونتير فيديو وموشن جرافيك',title:'بنحول أفكارك لفيديوهات تخطف العين!',desc:'أكتر من 3 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.',ctaWork:'شوف شغلي',ctaStart:'ابدأ مشروعك',statExp:'سنوات خبرة',statQual:'جودة التسليم',servicesTitle:'خدماتي',services:['مونتاج فيديو احترافي','موشن جرافيك بسيط وجذاب','تحسين الألوان والصوت','نصوص ومؤثرات بصرية حديثة','تصدير جاهز للسوشيال ميديا'],reviewsTitle:'آراء العملاء',work:'فيديوهات يوتيوب الطويلة',ytHint:'اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.',viewAll:'عرض الكل',showRail:'عرض كشريط متحرك',reelsTitle:'ريلز وشورتس',viewAllReels:'عرض كل الريلز',podTitle:'بودكاست',soon:'حلقة جديدة قريبًا',hideMore:'إخفاء الزيادة',footerTitle:'عندك فيديو محتاج مونتاج؟',wa:'كلمني واتساب',mail:'ابعتلي إيميل',close:'إغلاق',defaultTag:'فيديو',defaultPodTag:'بودكاست',studioTitle:'إضافة فيديو سريع (وضع الإدارة)',studioDesc:'حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.',addBtn:'إضافة وحفظ',copyJson:'نسخ JSON للتثبيت',resetData:'استرجاع الافتراضي',lockStudio:'قفل وضع الإدارة',kindLong:'فيديو طويل (YouTube)',kindShort:'ريلز / شورتس (9:16)',kindPod:'بودكاست',ytPh:'رابط يوتيوب أو ID',titlePh:'عنوان الفيديو',tagPh:'تصنيف أو ملاحظة',badId:'تأكد من رابط يوتيوب أو الـ ID (11 حرف).',added:'تمت الإضافة وحفظها على المتصفح.',copied:'تم نسخ JSON بنجاح.',resetDone:'تم استرجاع القائمة الافتراضية.',embedFallback:'الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.'},
-  en:{lang:'en',dir:'ltr',toggle:'عربي',pageTitle:'Abdelrahman | Video Editor & Motion Designer',brand:'Abdelrahman',navContact:'Contact Me',badge:'Video Editor & Motion Designer',title:'Turning Your Ideas Into Scroll-Stopping Videos!',desc:'3+ years of experience crafting social media content and ads using Premiere Pro and After Effects.',ctaWork:'View Work',ctaStart:'Start a Project',statExp:'Years Experience',statQual:'Delivery Quality',servicesTitle:'Services',services:['Pro Video Editing','Clean Motion Graphics','Color & Audio Polish','Modern Kinetic Captions','Social-Ready Exports'],reviewsTitle:'Client Reviews',work:'YouTube Long-Form',ytHint:'Scroll or use the arrows to browse, and click any card to watch.',viewAll:'View All',showRail:'Rail View',reelsTitle:'Reels & Shorts',viewAllReels:'View All Reels',podTitle:'Podcasts',soon:'New episode soon',hideMore:'Show Less',footerTitle:'Have a video that needs editing?',wa:'WhatsApp Me',mail:'Send Email',close:'Close',defaultTag:'Video',defaultPodTag:'Podcast',studioTitle:'Quick Add Video (Studio Mode)',studioDesc:'Paste a YouTube URL or ID to preview immediately, then copy JSON to save permanently.',addBtn:'Add & Save',copyJson:'Copy JSON',resetData:'Reset Default',lockStudio:'Lock Studio',kindLong:'YouTube Long',kindShort:'Reels / Shorts (9:16)',kindPod:'Podcast',ytPh:'YouTube URL or ID',titlePh:'Video title',tagPh:'Tag or note',badId:'Enter a valid YouTube URL or 11-char ID.',added:'Added and saved locally.',copied:'JSON copied to clipboard.',resetDone:'Default items restored.',embedFallback:'Video playback works once hosted on a live URL.'}
+  ar:{
+    lang:'ar',dir:'rtl',toggle:'EN',
+    pageTitle:'عبدالرحمن | مونتير فيديو وموشن جرافيك',
+    brand:'عبدالرحمن',navContact:'تواصل معايا',
+    badge:'مونتير فيديو وموشن جرافيك',
+    title:'بنحول أفكارك لفيديوهات تخطف العين!',
+    desc:'أكتر من 3 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.',
+    ctaWork:'شوف شغلي',ctaStart:'ابدأ مشروعك',
+    statExp:'سنوات خبرة',statQual:'جودة التسليم',
+    servicesTitle:'خدماتي',
+    services:['مونتاج فيديو احترافي','موشن جرافيك بسيط وجذاب','تحسين الألوان والصوت','نصوص ومؤثرات بصرية حديثة','تصدير جاهز للسوشيال ميديا'],
+    work:'فيديوهات يوتيوب الطويلة',
+    ytHint:'اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.',
+    viewAll:'عرض الكل',showRail:'عرض كشريط متحرك',
+    reelsTitle:'ريلز وشورتس',viewAllReels:'عرض كل الريلز',
+    podTitle:'بودكاست',soon:'حلقة جديدة قريبًا',hideMore:'إخفاء الزيادة',
+    footerTitle:'عندك فيديو محتاج مونتاج؟',wa:'كلمني واتساب',mail:'ابعتلي إيميل',close:'إغلاق',
+    defaultTag:'فيديو',defaultPodTag:'بودكاست',
+    studioTitle:'إضافة فيديو سريع (وضع الإدارة)',
+    studioDesc:'حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.',
+    addBtn:'إضافة وحفظ',copyJson:'نسخ JSON للتثبيت',resetData:'استرجاع الافتراضي',lockStudio:'قفل وضع الإدارة',
+    kindLong:'فيديو طويل (YouTube)',kindShort:'ريلز / شورتس (9:16)',kindPod:'بودكاست',
+    ytPh:'رابط يوتيوب أو ID',titlePh:'عنوان الفيديو',tagPh:'تصنيف أو ملاحظة',
+    badId:'تأكد من رابط يوتيوب أو الـ ID (11 حرف).',added:'تمت الإضافة وحفظها على المتصفح.',
+    copied:'تم نسخ JSON بنجاح.',resetDone:'تم استرجاع القائمة الافتراضية.',
+    embedFallback:'الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.'
+  },
+  en:{
+    lang:'en',dir:'ltr',toggle:'عربي',
+    pageTitle:'Abdelrahman | Video Editor & Motion Designer',
+    brand:'Abdelrahman',navContact:'Contact Me',
+    badge:'Video Editor & Motion Designer',
+    title:'Turning Your Ideas Into Scroll-Stopping Videos!',
+    desc:'3+ years of experience crafting social media content and ads using Premiere Pro and After Effects.',
+    ctaWork:'View Work',ctaStart:'Start a Project',
+    statExp:'Years Experience',statQual:'Delivery Quality',
+    servicesTitle:'Services',
+    services:['Pro Video Editing','Clean Motion Graphics','Color & Audio Polish','Modern Kinetic Captions','Social-Ready Exports'],
+    work:'YouTube Long-Form',
+    ytHint:'Scroll or use the arrows to browse, and click any card to watch.',
+    viewAll:'View All',showRail:'Rail View',
+    reelsTitle:'Reels & Shorts',viewAllReels:'View All Reels',
+    podTitle:'Podcasts',soon:'New episode soon',hideMore:'Show Less',
+    footerTitle:'Have a video that needs editing?',wa:'WhatsApp Me',mail:'Send Email',close:'Close',
+    defaultTag:'Video',defaultPodTag:'Podcast',
+    studioTitle:'Quick Add Video (Studio Mode)',
+    studioDesc:'Paste a YouTube URL or ID to preview immediately, then copy JSON to save permanently.',
+    addBtn:'Add & Save',copyJson:'Copy JSON',resetData:'Reset Default',lockStudio:'Lock Studio',
+    kindLong:'YouTube Long',kindShort:'Reels / Shorts (9:16)',kindPod:'Podcast',
+    ytPh:'YouTube URL or ID',titlePh:'Video title',tagPh:'Tag or note',
+    badId:'Enter a valid YouTube URL or 11-char ID.',added:'Added and saved locally.',
+    copied:'JSON copied to clipboard.',resetDone:'Default items restored.',
+    embedFallback:'Video playback works once hosted on a live URL.'
+  }
 };
 
 const defaultVideos=[
@@ -338,7 +367,11 @@ function loadData(){
   try{
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
     if(saved&&Array.isArray(saved.videos)&&Array.isArray(saved.reels)){
-      return {videos:saved.videos,reels:saved.reels,podcasts:Array.isArray(saved.podcasts)&&saved.podcasts.length?saved.podcasts:[...defaultPodcasts]};
+      return {
+        videos:saved.videos,
+        reels:saved.reels,
+        podcasts:Array.isArray(saved.podcasts)&&saved.podcasts.length?saved.podcasts:[...defaultPodcasts]
+      };
     }
   }catch(_){}
   return {videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts]};
@@ -351,14 +384,6 @@ const ytPrev=document.getElementById('ytPrev'),ytNext=document.getElementById('y
 const ytSection=document.getElementById('ytSection'),reelsSection=document.getElementById('reelsSection'),podSection=document.getElementById('podSection');
 const ytAllBtn=document.getElementById('ytAllBtn'),reelsAllBtn=document.getElementById('reelsAllBtn'),podAllBtn=document.getElementById('podAllBtn');
 let ytExpanded=false,reelsExpanded=false,podExpanded=false;
-
-function renderReviews(){
-  const isEn=currentLang==='en';
-  document.getElementById('reviewsGrid').innerHTML=reviews.map(r=>{
-    const stars='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
-    return `<article class="review-card"><div class="review-top"><div class="stars">${stars}</div><span class="score">${r.rating}/5</span></div><p>"${isEn?r.commentEn:r.comment}"</p><div class="reviewer"><strong>${isEn?r.nameEn:r.name}</strong><span>${isEn?r.roleEn:r.role}</span></div></article>`;
-  }).join('');
-}
 
 function applyLanguage(){
   const t=i18n[currentLang];
@@ -377,8 +402,6 @@ function applyLanguage(){
   document.getElementById('statQual').textContent=t.statQual;
   document.getElementById('servicesTitle').textContent=t.servicesTitle;
   document.getElementById('servicesList').innerHTML=t.services.map(s=>`<li>${s}</li>`).join('');
-  document.getElementById('reviewsTitle').textContent=t.reviewsTitle;
-  renderReviews();
   document.getElementById('work').textContent=t.work;
   document.getElementById('ytHint').textContent=t.ytHint;
   document.getElementById('reelsTitle').textContent=t.reelsTitle;
@@ -430,7 +453,10 @@ syncOwnerUI();
 addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){
     const pass=prompt('Studio code:');
-    if(pass===STUDIO_KEY){try{sessionStorage.setItem('boda_owner','1')}catch(_){}syncOwnerUI();studio.classList.add('open');studio.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    if(pass===STUDIO_KEY){
+      try{sessionStorage.setItem('boda_owner','1')}catch(_){}
+      syncOwnerUI();studio.classList.add('open');studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
   }
 });
 document.getElementById('lockStudio').onclick=()=>{try{sessionStorage.removeItem('boda_owner')}catch(_){}studio.classList.remove('open');syncOwnerUI();};
@@ -470,7 +496,8 @@ function applyFade(el,atStart,atEnd,hasOverflow){
 }
 
 function render(){
-  const t=i18n[currentLang],isEn=currentLang==='en';
+  const t=i18n[currentLang];
+  const isEn=currentLang==='en';
 
   yt.innerHTML='';
   state.videos.forEach(item=>{
@@ -512,7 +539,9 @@ function render(){
   if(!podExpanded){
     for(let i=podsToShow.length;i<3;i++){
       const box=document.createElement('div');
-      box.className='soon-box';box.textContent=t.soon;podEl.append(box);
+      box.className='soon-box';
+      box.textContent=t.soon;
+      podEl.append(box);
     }
   }
   podAllBtn.hidden=state.podcasts.length<=3&&!podExpanded;
@@ -523,16 +552,39 @@ function render(){
   requestAnimationFrame(()=>{updateYtUI();updateReelsUI();});
 }
 
-ytAllBtn.onclick=()=>{ytExpanded=!ytExpanded;ytSection.classList.toggle('is-expanded-grid',ytExpanded);ytAllBtn.textContent=ytExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAll;if(!ytExpanded)requestAnimationFrame(updateYtUI);};
-reelsAllBtn.onclick=()=>{reelsExpanded=!reelsExpanded;reelsSection.classList.toggle('is-expanded-grid',reelsExpanded);reelsAllBtn.textContent=reelsExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAllReels;if(!reelsExpanded)requestAnimationFrame(updateReelsUI);};
+ytAllBtn.onclick=()=>{
+  ytExpanded=!ytExpanded;
+  ytSection.classList.toggle('is-expanded-grid',ytExpanded);
+  ytAllBtn.textContent=ytExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAll;
+  if(!ytExpanded)requestAnimationFrame(updateYtUI);
+};
+reelsAllBtn.onclick=()=>{
+  reelsExpanded=!reelsExpanded;
+  reelsSection.classList.toggle('is-expanded-grid',reelsExpanded);
+  reelsAllBtn.textContent=reelsExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAllReels;
+  if(!reelsExpanded)requestAnimationFrame(updateReelsUI);
+};
 podAllBtn.onclick=()=>{podExpanded=!podExpanded;render()};
 
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}render();}
-toggleStudioBtn.onclick=()=>{if(!isOwner())return;studio.classList.toggle('open');if(studio.classList.contains('open'))studio.scrollIntoView({behavior:'smooth',block:'nearest'});};
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}
+  render();
+}
+
+toggleStudioBtn.onclick=()=>{
+  if(!isOwner())return;
+  studio.classList.toggle('open');
+  if(studio.classList.contains('open'))studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
 
 document.getElementById('addForm').onsubmit=e=>{
-  e.preventDefault();if(!isOwner())return;
-  const t=i18n[currentLang],kind=document.getElementById('kind').value,id=extractId(document.getElementById('ytInput').value),title=document.getElementById('titleInput').value.trim(),tag=document.getElementById('tagInput').value.trim();
+  e.preventDefault();
+  if(!isOwner())return;
+  const t=i18n[currentLang];
+  const kind=document.getElementById('kind').value;
+  const id=extractId(document.getElementById('ytInput').value);
+  const title=document.getElementById('titleInput').value.trim();
+  const tag=document.getElementById('tagInput').value.trim();
   if(!id){studioStatus.textContent=t.badId;return;}
   if(kind==='short')state.reels.unshift({id,title,titleEn:title,note:tag||'Shorts'});
   else if(kind==='podcast')state.podcasts.unshift([id,title,tag||t.defaultPodTag,title,tag||t.defaultPodTag]);
@@ -540,8 +592,16 @@ document.getElementById('addForm').onsubmit=e=>{
   save();e.target.reset();studioStatus.textContent=t.added;
 };
 
-document.getElementById('copyJson').onclick=async()=>{const t=i18n[currentLang];try{await navigator.clipboard.writeText(jsonOut.value);studioStatus.textContent=t.copied;}catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent=t.copied;}};
-document.getElementById('resetData').onclick=()=>{localStorage.removeItem(STORAGE_KEY);state={videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts]};render();studioStatus.textContent=i18n[currentLang].resetDone;};
+document.getElementById('copyJson').onclick=async()=>{
+  const t=i18n[currentLang];
+  try{await navigator.clipboard.writeText(jsonOut.value);studioStatus.textContent=t.copied;}
+  catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent=t.copied;}
+};
+document.getElementById('resetData').onclick=()=>{
+  localStorage.removeItem(STORAGE_KEY);
+  state={videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts]};
+  render();studioStatus.textContent=i18n[currentLang].resetDone;
+};
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');};
 
@@ -549,20 +609,26 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function updateYtUI(){
   if(ytExpanded)return;
   const max=Math.max(0,stage.scrollWidth-stage.clientWidth);
-  const cur=Math.min(max,Math.abs(stage.scrollLeft));
-  const hasOverflow=max>6,atStart=cur<=6,atEnd=!hasOverflow||cur>=max-6;
+  const cur=Math.abs(stage.scrollLeft);
+  const hasOverflow=max>6;
+  const atStart=cur<=6;
+  const atEnd=!hasOverflow||cur>=max-6;
   ytPrev.classList.toggle('is-hidden',!hasOverflow||atStart);
   ytNext.classList.toggle('is-hidden',!hasOverflow||atEnd);
   applyFade(stage,atStart,atEnd,hasOverflow);
-  const ratio=max===0?0:cur/max;
-  meterBar.style.marginInlineStart=`${(ratio*72).toFixed(1)}%`;
+  const ratio=max===0?0:Math.min(1,cur/max);
+  const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
+  const sign=currentLang==='en'?1:-1;
+  meterBar.style.transform=`translateX(${(sign*ratio*meterMax).toFixed(1)}px)`;
 }
 
 function updateReelsUI(){
   if(reelsExpanded)return;
   const max=Math.max(0,reelsEl.scrollWidth-reelsEl.clientWidth);
-  const cur=Math.min(max,Math.abs(reelsEl.scrollLeft));
-  const hasOverflow=max>6,atStart=cur<=6,atEnd=!hasOverflow||cur>=max-6;
+  const cur=Math.abs(reelsEl.scrollLeft);
+  const hasOverflow=max>6;
+  const atStart=cur<=6;
+  const atEnd=!hasOverflow||cur>=max-6;
   reelsPrev.classList.toggle('is-hidden',!hasOverflow||atStart);
   reelsNext.classList.toggle('is-hidden',!hasOverflow||atEnd);
   applyFade(reelsEl,atStart,atEnd,hasOverflow);
