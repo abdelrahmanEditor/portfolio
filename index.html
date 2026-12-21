@@ -15,13 +15,12 @@ nav b{font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10
 .nav-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 nav a,nav button{padding:6px 14px;border-radius:999px;border:1px solid #ffffff26;font:inherit;font-size:.86rem;transition:.25s;background:transparent;color:inherit;cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--t);color:var(--t)}
-.lang-btn{border-color:#19d3c566!important;color:var(--t)!important;font-weight:600!important}
 a{color:inherit;text-decoration:none}
 
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;padding:30px 0 16px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#7c5cff22;border:1px solid #7c5cff66;color:var(--t);font-weight:500;font-size:.86rem;margin-bottom:12px}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 10px var(--t)}
-h1{font-size:clamp(2.1rem,4.9vw,3.9rem);font-weight:800;line-height:1.2;max-width:19ch;background:linear-gradient(135deg,#fff 25%,#dcd2ff 65%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(2.1rem,4.9vw,3.9rem);font-weight:800;line-height:1.2;max-width:17ch;background:linear-gradient(135deg,#fff 25%,#dcd2ff 65%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
 p{color:var(--mute);max-width:64ch;margin-top:10px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--p),#ff7a59);color:#170511;font-weight:800;padding:10px 22px;border-radius:10px;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 26px #ff4d8d33;font-family:inherit}
@@ -71,8 +70,8 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:opacity .25s,transform .2s,border-color .2s,background .2s}
 .rail-arrow:hover{border-color:var(--t);color:var(--t);background:#17103de6;transform:translateY(-50%) scale(1.08)}
 .rail-arrow.is-hidden{opacity:0;pointer-events:none}
-.rail-arrow.prev{inset-inline-end:10px}
-.rail-arrow.next{inset-inline-start:10px}
+.rail-arrow.prev{right:10px}
+.rail-arrow.next{left:10px}
 
 .pan-stage{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;border-radius:18px;padding:22px 12px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
 .pan-stage::-webkit-scrollbar{height:6px}
@@ -161,23 +160,24 @@ footer .btn{margin-inline:6px}
 </style>
 </head>
 <body>
+<audio id="bgMusic" src="./song.mp3" preload="auto" loop></audio>
 <header>
   <nav>
-    <b id="brandName">عبدالرحمن</b>
+    <b>عبدالرحمن</b>
     <div class="nav-actions">
-      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <button type="button" id="musicBtn" aria-label="التحكم في صوت الخلفية">🎵 15%</button>
       <button type="button" id="toggleStudio" hidden>+ إضافة فيديو</button>
-      <a href="#contact" id="navContact">تواصل معايا</a>
+      <a href="#contact">تواصل معايا</a>
     </div>
   </nav>
   <div class="hero">
     <div>
-      <div class="badge" id="heroBadge">مونتير فيديو وموشن جرافيك</div>
-      <h1 id="heroTitle">بنحول أفكارك لفيديوهات تخطف العين!</h1>
-      <p id="heroDesc">أكتر من 3 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.</p>
+      <div class="badge">مونتير فيديو وموشن جرافيك</div>
+      <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
+      <p>أكتر من 5 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.</p>
       <div class="actions">
-        <a class="btn" href="#work" id="ctaWork">شوف شغلي</a>
-        <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener" id="ctaStart">ابدأ مشروعك</a>
+        <a class="btn" href="#work">شوف شغلي</a>
+        <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك</a>
       </div>
     </div>
     <aside class="hero-card" aria-label="ملخص الخبرة">
@@ -188,8 +188,8 @@ footer .btn{margin-inline:6px}
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><strong>+3</strong><span id="statExp">سنوات خبرة</span></div>
-        <div class="stat"><strong>4K / 60fps</strong><span id="statQual">جودة التسليم</span></div>
+        <div class="stat"><strong>+5</strong><span>سنوات خبرة</span></div>
+        <div class="stat"><strong>4K / 60fps</strong><span>جودة التسليم</span></div>
       </div>
       <div class="stack">
         <i>Premiere Pro</i><i>After Effects</i><i>Motion Graphics</i><i>Color & Sound</i>
@@ -204,20 +204,26 @@ footer .btn{margin-inline:6px}
   </div>
 </header>
 <main>
-  <h2 id="servicesTitle">خدماتي</h2>
-  <ul class="services" id="servicesList"></ul>
+  <h2>خدماتي</h2>
+  <ul class="services">
+    <li>مونتاج فيديو احترافي</li>
+    <li>موشن جرافيك بسيط وجذاب</li>
+    <li>تحسين الألوان والصوت</li>
+    <li>نصوص ومؤثرات بصرية حديثة</li>
+    <li>تصدير جاهز للسوشيال ميديا</li>
+  </ul>
 
   <section id="ytSection">
     <h2 id="work">فيديوهات يوتيوب الطويلة</h2>
     <div class="rail-wrap">
-      <button type="button" class="rail-arrow prev" id="ytPrev" aria-label="Previous">→</button>
-      <button type="button" class="rail-arrow next" id="ytNext" aria-label="Next">←</button>
+      <button type="button" class="rail-arrow prev" id="ytPrev" aria-label="السابق">→</button>
+      <button type="button" class="rail-arrow next" id="ytNext" aria-label="التالي">←</button>
       <div class="pan-stage" id="stage">
         <div class="pan-track" id="yt"></div>
       </div>
     </div>
     <div class="bar-wrap">
-      <div class="hint" id="ytHint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
+      <div class="hint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
       <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
     </div>
     <div class="section-footer">
@@ -226,10 +232,10 @@ footer .btn{margin-inline:6px}
   </section>
 
   <section id="reelsSection">
-    <h2 id="reelsTitle">ريلز وشورتس</h2>
+    <h2>ريلز وشورتس</h2>
     <div class="rail-wrap">
-      <button type="button" class="rail-arrow prev" id="reelsPrev" aria-label="Previous">→</button>
-      <button type="button" class="rail-arrow next" id="reelsNext" aria-label="Next">←</button>
+      <button type="button" class="rail-arrow prev" id="reelsPrev" aria-label="السابق">→</button>
+      <button type="button" class="rail-arrow next" id="reelsNext" aria-label="التالي">←</button>
       <div class="reels-rail" id="reels"></div>
     </div>
     <div class="section-footer">
@@ -238,7 +244,7 @@ footer .btn{margin-inline:6px}
   </section>
 
   <section id="podSection">
-    <h2 id="podTitle">بودكاست</h2>
+    <h2>بودكاست</h2>
     <div class="pod-grid" id="podcasts"></div>
     <div class="section-footer">
       <button type="button" class="view-all-btn" id="podAllBtn">عرض الكل</button>
@@ -247,19 +253,19 @@ footer .btn{margin-inline:6px}
 
   <section class="studio-panel" id="studio" aria-label="إدارة الفيديوهات">
     <div>
-      <h2 style="margin:0 0 6px" id="studioTitle">إضافة فيديو سريع (وضع الإدارة)</h2>
-      <p style="margin:0" id="studioDesc">حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.</p>
+      <h2 style="margin:0 0 6px">إضافة فيديو سريع (وضع الإدارة)</h2>
+      <p style="margin:0">حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.</p>
     </div>
     <form class="studio-form" id="addForm">
-      <select id="kind" aria-label="Video Type">
-        <option value="long">YouTube Long</option>
-        <option value="short">Reels / Shorts (9:16)</option>
-        <option value="podcast">Podcast</option>
+      <select id="kind" aria-label="نوع الفيديو">
+        <option value="long">فيديو طويل (YouTube)</option>
+        <option value="short">ريلز / شورتس (9:16)</option>
+        <option value="podcast">بودكاست</option>
       </select>
-      <input id="ytInput" type="text" placeholder="YouTube URL or ID" required>
-      <input id="titleInput" type="text" placeholder="Video title" required>
-      <input id="tagInput" type="text" placeholder="Tag / note">
-      <button class="btn alt" type="submit" id="addBtn">إضافة وحفظ</button>
+      <input id="ytInput" type="text" placeholder="رابط يوتيوب أو ID" required>
+      <input id="titleInput" type="text" placeholder="عنوان الفيديو" required>
+      <input id="tagInput" type="text" placeholder="تصنيف أو ملاحظة (مثال: مونتاج سريع)">
+      <button class="btn alt" type="submit">إضافة وحفظ</button>
     </form>
     <div class="studio-actions">
       <button class="btn ghost" type="button" id="copyJson">نسخ JSON للتثبيت</button>
@@ -267,101 +273,78 @@ footer .btn{margin-inline:6px}
       <button class="btn ghost" type="button" id="lockStudio">قفل وضع الإدارة</button>
       <span class="studio-status" id="studioStatus"></span>
     </div>
-    <textarea id="jsonOut" rows="4" readonly></textarea>
+    <textarea id="jsonOut" rows="4" readonly placeholder="هيظهر هنا JSON الجاهز للنسخ..."></textarea>
   </section>
 </main>
 <footer id="contact">
-  <h2 id="footerTitle">عندك فيديو محتاج مونتاج؟</h2>
-  <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener" id="waBtn">كلمني واتساب</a>
-  <a class="btn" href="mailto:mosbahabdo6@gmail.com" id="mailBtn">ابعتلي إيميل</a>
+  <h2>عندك فيديو محتاج مونتاج؟</h2>
+  <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني واتساب</a>
+  <a class="btn" href="mailto:mosbahabdo6@gmail.com">ابعتلي إيميل</a>
   <p style="margin:16px auto 0"><a href="tel:01098418132" dir="ltr">01098418132</a><br>mosbahabdo6@gmail.com</p>
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v14';
-const LANG_KEY='abdo_portfolio_lang';
+const STORAGE_KEY='abdo_portfolio_v13';
 const STUDIO_KEY='BODA2026';
-
-const i18n={
-  ar:{
-    lang:'ar',dir:'rtl',toggle:'EN',
-    pageTitle:'عبدالرحمن | مونتير فيديو وموشن جرافيك',
-    brand:'عبدالرحمن',navContact:'تواصل معايا',
-    badge:'مونتير فيديو وموشن جرافيك',
-    title:'بنحول أفكارك لفيديوهات تخطف العين!',
-    desc:'أكتر من 3 سنين خبرة في محتوى السوشيال ميديا والإعلانات، باستخدام Premiere Pro وAfter Effects.',
-    ctaWork:'شوف شغلي',ctaStart:'ابدأ مشروعك',
-    statExp:'سنوات خبرة',statQual:'جودة التسليم',
-    servicesTitle:'خدماتي',
-    services:['مونتاج فيديو احترافي','موشن جرافيك بسيط وجذاب','تحسين الألوان والصوت','نصوص ومؤثرات بصرية حديثة','تصدير جاهز للسوشيال ميديا'],
-    work:'فيديوهات يوتيوب الطويلة',
-    ytHint:'اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.',
-    viewAll:'عرض الكل',showRail:'عرض كشريط متحرك',
-    reelsTitle:'ريلز وشورتس',viewAllReels:'عرض كل الريلز',
-    podTitle:'بودكاست',soon:'حلقة جديدة قريبًا',hideMore:'إخفاء الزيادة',
-    footerTitle:'عندك فيديو محتاج مونتاج؟',wa:'كلمني واتساب',mail:'ابعتلي إيميل',close:'إغلاق',
-    defaultTag:'فيديو',defaultPodTag:'بودكاست',
-    studioTitle:'إضافة فيديو سريع (وضع الإدارة)',
-    studioDesc:'حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.',
-    addBtn:'إضافة وحفظ',copyJson:'نسخ JSON للتثبيت',resetData:'استرجاع الافتراضي',lockStudio:'قفل وضع الإدارة',
-    kindLong:'فيديو طويل (YouTube)',kindShort:'ريلز / شورتس (9:16)',kindPod:'بودكاست',
-    ytPh:'رابط يوتيوب أو ID',titlePh:'عنوان الفيديو',tagPh:'تصنيف أو ملاحظة',
-    badId:'تأكد من رابط يوتيوب أو الـ ID (11 حرف).',added:'تمت الإضافة وحفظها على المتصفح.',
-    copied:'تم نسخ JSON بنجاح.',resetDone:'تم استرجاع القائمة الافتراضية.',
-    embedFallback:'الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.'
-  },
-  en:{
-    lang:'en',dir:'ltr',toggle:'عربي',
-    pageTitle:'Abdelrahman | Video Editor & Motion Designer',
-    brand:'Abdelrahman',navContact:'Contact Me',
-    badge:'Video Editor & Motion Designer',
-    title:'Turning Your Ideas Into Scroll-Stopping Videos!',
-    desc:'3+ years of experience crafting social media content and ads using Premiere Pro and After Effects.',
-    ctaWork:'View Work',ctaStart:'Start a Project',
-    statExp:'Years Experience',statQual:'Delivery Quality',
-    servicesTitle:'Services',
-    services:['Pro Video Editing','Clean Motion Graphics','Color & Audio Polish','Modern Kinetic Captions','Social-Ready Exports'],
-    work:'YouTube Long-Form',
-    ytHint:'Scroll or use the arrows to browse, and click any card to watch.',
-    viewAll:'View All',showRail:'Rail View',
-    reelsTitle:'Reels & Shorts',viewAllReels:'View All Reels',
-    podTitle:'Podcasts',soon:'New episode soon',hideMore:'Show Less',
-    footerTitle:'Have a video that needs editing?',wa:'WhatsApp Me',mail:'Send Email',close:'Close',
-    defaultTag:'Video',defaultPodTag:'Podcast',
-    studioTitle:'Quick Add Video (Studio Mode)',
-    studioDesc:'Paste a YouTube URL or ID to preview immediately, then copy JSON to save permanently.',
-    addBtn:'Add & Save',copyJson:'Copy JSON',resetData:'Reset Default',lockStudio:'Lock Studio',
-    kindLong:'YouTube Long',kindShort:'Reels / Shorts (9:16)',kindPod:'Podcast',
-    ytPh:'YouTube URL or ID',titlePh:'Video title',tagPh:'Tag or note',
-    badId:'Enter a valid YouTube URL or 11-char ID.',added:'Added and saved locally.',
-    copied:'JSON copied to clipboard.',resetDone:'Default items restored.',
-    embedFallback:'Video playback works once hosted on a live URL.'
-  }
-};
-
+const BG_VOLUME=0.15;
 const defaultVideos=[
- ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل','World Cup 2026 Player Naturalization','Analysis'],
- ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية','Best Smartphones of 2026','Tech'],
- ['G0j8ztRTxdQ','iPhone 17 Pro Max ضد S26 Ultra','مقارنة','iPhone 17 Pro Max vs S26 Ultra','Comparison'],
- ['I-20HZDdsRM','درس للشيخ أمجد سمير','مونتاج','Lesson by Sheikh Amgad Samir','Edit']
+ ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
+ ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية'],
+ ['G0j8ztRTxdQ','iPhone 17 Pro Max ضد S26 Ultra','مقارنة'],
+ ['I-20HZDdsRM','درس للشيخ أمجد سمير','مونتاج']
 ];
 const defaultReels=[
- {id:'ct_P3wsMxHQ',title:'صناعة ريلز فيرال بأسلوب 2025',titleEn:'2025 Viral Reels Workflow',note:'Before / After & Motion'},
- {id:'0uTt9NOYsR0',title:'الخلاصة في 30 ثانية: الكرياتين',titleEn:'Creatine in 30 Seconds',note:'Fast Pacing & Motion Text'},
- {id:'PQHfwmNhtN0',title:'كيف خسرت ياهو صفقة جوجل؟',titleEn:'How Yahoo Lost Google',note:'Marketing Storytelling'},
- {id:'aK-dBlnhwNs',title:'البزنس الأونلاين للموظفين',titleEn:'Online Business for 9-to-5s',note:'Sharp Cuts & SFX'},
- {id:'tBplptdPtm0',title:'معايير الاحتراف في الرياضة السعودية',titleEn:'Saudi Sports Pro Standards',note:'Dynamic Sports Edit'},
- {id:'KAI-azp9XtY',title:'أزمة إعلان بيبسي الشهير',titleEn:'The Famous Pepsi Ad Crisis',note:'Storytelling & Ads'},
- {id:'QIBih8BbMNs',title:'مذنب هالي في روما القديمة',titleEn:"Halley's Comet in Ancient Rome",note:'Historical Grade & VFX'},
- {id:'YKeYPGjFaw0',title:'أدرينالين السرعة: Speed Ramp Edit',titleEn:'Speed Ramp Adrenaline Edit',note:'VFX & Smooth Transitions'},
- {id:'oMChe1pI_VA',title:'مونتاج عقاري: أرض العقيق بالرياض',titleEn:'Real Estate Edit: Al-Aqiq Riyadh',note:'3D Map & Motion Graphics'},
- {id:'5conciELqk4',title:'توعية طبية: أمراض الدم (د. غادة مخدوم)','titleEn:'Medical Awareness: Blood Disorders','note':'Medical Edit & Callouts'}
+ {id:'ct_P3wsMxHQ',title:'صناعة ريلز فيرال بأسلوب 2025',note:'Before / After & Motion'},
+ {id:'0uTt9NOYsR0',title:'الخلاصة في 30 ثانية: الكرياتين',note:'إيقاع سريع ونصوص حركية'},
+ {id:'PQHfwmNhtN0',title:'كيف خسرت ياهو صفقة جوجل؟',note:'قصة تسويقية ومونتاج'},
+ {id:'aK-dBlnhwNs',title:'البزنس الأونلاين للموظفين',note:'تقطيع حاد ومؤثرات'},
+ {id:'tBplptdPtm0',title:'معايير الاحتراف في الرياضة السعودية',note:'مونتاج رياضي وديناميكي'},
+ {id:'KAI-azp9XtY',title:'أزمة إعلان بيبسي الشهير',note:'ستوري تيلينج وتسويق'},
+ {id:'QIBih8BbMNs',title:'مذنب هالي في روما القديمة',note:'تلوين تاريخي وبصري'},
+ {id:'YKeYPGjFaw0',title:'أدرينالين السرعة: Speed Ramp Edit',note:'VFX & Smooth Transitions'},
+ {id:'oMChe1pI_VA',title:'مونتاج عقاري: أرض العقيق بالرياض',note:'3D Map & Motion Graphics'},
+ {id:'5conciELqk4',title:'توعية طبية: أمراض الدم (د. غادة مخدوم)','note':'مونتاج طبي ونصوص توضيحية'}
 ];
 const defaultPodcasts=[
- ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست','Sheikh Alaa Gaber: Mastering Time','Podcast']
+ ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست']
 ];
 
-let currentLang=(()=>{try{return localStorage.getItem(LANG_KEY)==='en'?'en':'ar'}catch(_){return 'ar'}})();
+const bgMusic=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn');
+let userMuted=false,videoPlaying=false;
+bgMusic.volume=BG_VOLUME;
+function syncMusicUI(){
+  musicBtn.textContent=(bgMusic.paused||bgMusic.muted)?'🔇 ميوت':'🎵 15%';
+}
+async function tryAutoPlay(){
+  if(userMuted||videoPlaying)return;
+  try{
+    bgMusic.muted=false;
+    bgMusic.volume=BG_VOLUME;
+    await bgMusic.play();
+  }catch(_){}
+  syncMusicUI();
+}
+tryAutoPlay();
+['pointerdown','click','keydown','touchstart'].forEach(evt=>{
+  document.addEventListener(evt,()=>{
+    if(!userMuted&&!videoPlaying&&bgMusic.paused)tryAutoPlay();
+  },{passive:true});
+});
+musicBtn.onclick=async()=>{
+  if(bgMusic.paused||bgMusic.muted){
+    userMuted=false;bgMusic.muted=false;bgMusic.volume=BG_VOLUME;
+    await bgMusic.play().catch(()=>{});
+  }else{
+    userMuted=true;bgMusic.muted=true;bgMusic.pause();
+  }
+  syncMusicUI();
+};
+function muteMusicForVideo(){videoPlaying=true;bgMusic.muted=true;bgMusic.pause();syncMusicUI();}
+function restoreMusicAfterVideo(){
+  videoPlaying=false;
+  if(userMuted){bgMusic.muted=true;syncMusicUI();return;}
+  bgMusic.muted=false;bgMusic.volume=BG_VOLUME;bgMusic.play().catch(()=>{});syncMusicUI();
+}
 
 function loadData(){
   try{
@@ -381,62 +364,10 @@ let state=loadData();
 const stage=document.getElementById('stage'),yt=document.getElementById('yt'),reelsEl=document.getElementById('reels'),podEl=document.getElementById('podcasts'),meterBar=document.getElementById('meterBar'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
 const studio=document.getElementById('studio'),toggleStudioBtn=document.getElementById('toggleStudio'),jsonOut=document.getElementById('jsonOut'),studioStatus=document.getElementById('studioStatus');
 const ytPrev=document.getElementById('ytPrev'),ytNext=document.getElementById('ytNext'),reelsPrev=document.getElementById('reelsPrev'),reelsNext=document.getElementById('reelsNext');
+
 const ytSection=document.getElementById('ytSection'),reelsSection=document.getElementById('reelsSection'),podSection=document.getElementById('podSection');
 const ytAllBtn=document.getElementById('ytAllBtn'),reelsAllBtn=document.getElementById('reelsAllBtn'),podAllBtn=document.getElementById('podAllBtn');
 let ytExpanded=false,reelsExpanded=false,podExpanded=false;
-
-function applyLanguage(){
-  const t=i18n[currentLang];
-  document.documentElement.lang=t.lang;
-  document.documentElement.dir=t.dir;
-  document.title=t.pageTitle;
-  document.getElementById('langBtn').textContent=t.toggle;
-  document.getElementById('brandName').textContent=t.brand;
-  document.getElementById('navContact').textContent=t.navContact;
-  document.getElementById('heroBadge').textContent=t.badge;
-  document.getElementById('heroTitle').textContent=t.title;
-  document.getElementById('heroDesc').textContent=t.desc;
-  document.getElementById('ctaWork').textContent=t.ctaWork;
-  document.getElementById('ctaStart').textContent=t.ctaStart;
-  document.getElementById('statExp').textContent=t.statExp;
-  document.getElementById('statQual').textContent=t.statQual;
-  document.getElementById('servicesTitle').textContent=t.servicesTitle;
-  document.getElementById('servicesList').innerHTML=t.services.map(s=>`<li>${s}</li>`).join('');
-  document.getElementById('work').textContent=t.work;
-  document.getElementById('ytHint').textContent=t.ytHint;
-  document.getElementById('reelsTitle').textContent=t.reelsTitle;
-  document.getElementById('podTitle').textContent=t.podTitle;
-  document.getElementById('footerTitle').textContent=t.footerTitle;
-  document.getElementById('waBtn').textContent=t.wa;
-  document.getElementById('mailBtn').textContent=t.mail;
-  document.getElementById('close').textContent=t.close;
-
-  document.getElementById('studioTitle').textContent=t.studioTitle;
-  document.getElementById('studioDesc').textContent=t.studioDesc;
-  document.getElementById('addBtn').textContent=t.addBtn;
-  document.getElementById('copyJson').textContent=t.copyJson;
-  document.getElementById('resetData').textContent=t.resetData;
-  document.getElementById('lockStudio').textContent=t.lockStudio;
-  const kindSel=document.getElementById('kind');
-  kindSel.options[0].textContent=t.kindLong;
-  kindSel.options[1].textContent=t.kindShort;
-  kindSel.options[2].textContent=t.kindPod;
-  document.getElementById('ytInput').placeholder=t.ytPh;
-  document.getElementById('titleInput').placeholder=t.titlePh;
-  document.getElementById('tagInput').placeholder=t.tagPh;
-
-  ytAllBtn.textContent=ytExpanded?t.showRail:t.viewAll;
-  reelsAllBtn.textContent=reelsExpanded?t.showRail:t.viewAllReels;
-  podAllBtn.textContent=podExpanded?t.hideMore:t.viewAll;
-  render();
-}
-
-document.getElementById('langBtn').onclick=()=>{
-  currentLang=currentLang==='ar'?'en':'ar';
-  try{localStorage.setItem(LANG_KEY,currentLang)}catch(_){}
-  stage.scrollLeft=0;reelsEl.scrollLeft=0;
-  applyLanguage();
-};
 
 function isOwner(){
   const q=new URLSearchParams(location.search).get('studio');
@@ -452,7 +383,7 @@ syncOwnerUI();
 
 addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){
-    const pass=prompt('Studio code:');
+    const pass=prompt('أدخل كود الإدارة:');
     if(pass===STUDIO_KEY){
       try{sessionStorage.setItem('boda_owner','1')}catch(_){}
       syncOwnerUI();studio.classList.add('open');studio.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -469,11 +400,11 @@ function extractId(raw){
 }
 
 function openVideo(id,title,isShort=false){
-  const t=i18n[currentLang];
+  muteMusicForVideo();
   dlg.classList.toggle('is-short',isShort);
   player.innerHTML=location.protocol.startsWith('http')
     ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay;fullscreen;encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${title}"></iframe>`
-    :`<p style="padding:48px 24px;text-align:center;margin:auto">${t.embedFallback}</p>`;
+    :'<p style="padding:48px 24px;text-align:center;margin:auto">الفيديو هيشتغل هنا بعد ما ترفع الموقع على لينك.</p>';
   dlg.showModal();
 }
 
@@ -496,17 +427,11 @@ function applyFade(el,atStart,atEnd,hasOverflow){
 }
 
 function render(){
-  const t=i18n[currentLang];
-  const isEn=currentLang==='en';
-
   yt.innerHTML='';
-  state.videos.forEach(item=>{
-    const [id,titleAr,tagAr,titleEn,tagEn]=item;
-    const title=(isEn&&titleEn)?titleEn:titleAr;
-    const tag=(isEn&&tagEn)?tagEn:(tagAr||t.defaultTag);
+  state.videos.forEach(([id,title,tag])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag||'فيديو'}</em></div>`;
     const img=btn.querySelector('img');
     if(img)img.addEventListener('load',()=>requestAnimationFrame(updateYtUI),{once:true});
     btn.onclick=()=>openVideo(id,title,false);
@@ -515,24 +440,20 @@ function render(){
 
   reelsEl.innerHTML='';
   state.reels.forEach((r,idx)=>{
-    const title=(isEn&&r.titleEn)?r.titleEn:r.title;
     const btn=document.createElement('button');
     btn.type='button';btn.className='reel-slide';
     const num=String(idx+1).padStart(2,'0');
-    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${title}</strong><span>${r.note||'Shorts'}</span></div>`;
-    btn.onclick=()=>openVideo(r.id,title,true);
+    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${r.title}" loading="lazy" onerror="this.remove()"><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${r.title}</strong><span>${r.note||'Shorts'}</span></div>`;
+    btn.onclick=()=>openVideo(r.id,r.title,true);
     reelsEl.append(btn);
   });
 
   podEl.innerHTML='';
   const podsToShow=podExpanded?state.podcasts:state.podcasts.slice(0,3);
-  podsToShow.forEach(item=>{
-    const [id,titleAr,tagAr,titleEn,tagEn]=item;
-    const title=(isEn&&titleEn)?titleEn:titleAr;
-    const tag=(isEn&&tagEn)?tagEn:(tagAr||t.defaultPodTag);
+  podsToShow.forEach(([id,title,tag])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='pod-card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span>▶</span></div><div class="meta"><b>${title}</b><em>${tag||'بودكاست'}</em></div>`;
     btn.onclick=()=>openVideo(id,title,false);
     podEl.append(btn);
   });
@@ -540,12 +461,12 @@ function render(){
     for(let i=podsToShow.length;i<3;i++){
       const box=document.createElement('div');
       box.className='soon-box';
-      box.textContent=t.soon;
+      box.textContent='حلقة جديدة قريبًا';
       podEl.append(box);
     }
   }
   podAllBtn.hidden=state.podcasts.length<=3&&!podExpanded;
-  podAllBtn.textContent=podExpanded?t.hideMore:t.viewAll;
+  podAllBtn.textContent=podExpanded?'إخفاء الزيادة':'عرض الكل';
 
   jsonOut.value=JSON.stringify(state,null,2);
   bindCardTilt();
@@ -555,13 +476,13 @@ function render(){
 ytAllBtn.onclick=()=>{
   ytExpanded=!ytExpanded;
   ytSection.classList.toggle('is-expanded-grid',ytExpanded);
-  ytAllBtn.textContent=ytExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAll;
+  ytAllBtn.textContent=ytExpanded?'عرض كشريط متحرك':'عرض الكل';
   if(!ytExpanded)requestAnimationFrame(updateYtUI);
 };
 reelsAllBtn.onclick=()=>{
   reelsExpanded=!reelsExpanded;
   reelsSection.classList.toggle('is-expanded-grid',reelsExpanded);
-  reelsAllBtn.textContent=reelsExpanded?i18n[currentLang].showRail:i18n[currentLang].viewAllReels;
+  reelsAllBtn.textContent=reelsExpanded?'عرض كشريط متحرك':'عرض كل الريلز';
   if(!reelsExpanded)requestAnimationFrame(updateReelsUI);
 };
 podAllBtn.onclick=()=>{podExpanded=!podExpanded;render()};
@@ -580,30 +501,28 @@ toggleStudioBtn.onclick=()=>{
 document.getElementById('addForm').onsubmit=e=>{
   e.preventDefault();
   if(!isOwner())return;
-  const t=i18n[currentLang];
   const kind=document.getElementById('kind').value;
   const id=extractId(document.getElementById('ytInput').value);
   const title=document.getElementById('titleInput').value.trim();
   const tag=document.getElementById('tagInput').value.trim();
-  if(!id){studioStatus.textContent=t.badId;return;}
-  if(kind==='short')state.reels.unshift({id,title,titleEn:title,note:tag||'Shorts'});
-  else if(kind==='podcast')state.podcasts.unshift([id,title,tag||t.defaultPodTag,title,tag||t.defaultPodTag]);
-  else state.videos.unshift([id,title,tag||t.defaultTag,title,tag||t.defaultTag]);
-  save();e.target.reset();studioStatus.textContent=t.added;
+  if(!id){studioStatus.textContent='تأكد من رابط يوتيوب أو الـ ID (11 حرف).';return;}
+  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts'});
+  else if(kind==='podcast')state.podcasts.unshift([id,title,tag||'بودكاست']);
+  else state.videos.unshift([id,title,tag||'مونتاج']);
+  save();e.target.reset();studioStatus.textContent='تمت الإضافة وحفظها على المتصفح.';
 };
 
 document.getElementById('copyJson').onclick=async()=>{
-  const t=i18n[currentLang];
-  try{await navigator.clipboard.writeText(jsonOut.value);studioStatus.textContent=t.copied;}
-  catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent=t.copied;}
+  try{await navigator.clipboard.writeText(jsonOut.value);studioStatus.textContent='تم نسخ JSON بنجاح.';}
+  catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent='تم تحديد/نسخ JSON.';}
 };
 document.getElementById('resetData').onclick=()=>{
   localStorage.removeItem(STORAGE_KEY);
   state={videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts]};
-  render();studioStatus.textContent=i18n[currentLang].resetDone;
+  render();studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
 };
 document.getElementById('close').onclick=()=>dlg.close();
-dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');};
+dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');restoreMusicAfterVideo();};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function updateYtUI(){
@@ -618,8 +537,7 @@ function updateYtUI(){
   applyFade(stage,atStart,atEnd,hasOverflow);
   const ratio=max===0?0:Math.min(1,cur/max);
   const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
-  const sign=currentLang==='en'?1:-1;
-  meterBar.style.transform=`translateX(${(sign*ratio*meterMax).toFixed(1)}px)`;
+  meterBar.style.transform=`translateX(${(-ratio*meterMax).toFixed(1)}px)`;
 }
 
 function updateReelsUI(){
@@ -634,14 +552,14 @@ function updateReelsUI(){
   applyFade(reelsEl,atStart,atEnd,hasOverflow);
 }
 
-ytPrev.onclick=()=>stage.scrollBy({left:currentLang==='en'?-380:380,behavior:'smooth'});
-ytNext.onclick=()=>stage.scrollBy({left:currentLang==='en'?380:-380,behavior:'smooth'});
+ytPrev.onclick=()=>stage.scrollBy({left:380,behavior:'smooth'});
+ytNext.onclick=()=>stage.scrollBy({left:-380,behavior:'smooth'});
 stage.addEventListener('scroll',updateYtUI,{passive:true});
-reelsPrev.onclick=()=>reelsEl.scrollBy({left:currentLang==='en'?-340:340,behavior:'smooth'});
-reelsNext.onclick=()=>reelsEl.scrollBy({left:currentLang==='en'?340:-340,behavior:'smooth'});
+reelsPrev.onclick=()=>reelsEl.scrollBy({left:340,behavior:'smooth'});
+reelsNext.onclick=()=>reelsEl.scrollBy({left:-340,behavior:'smooth'});
 reelsEl.addEventListener('scroll',updateReelsUI,{passive:true});
 addEventListener('resize',()=>{updateYtUI();updateReelsUI()});
-applyLanguage();
+render();
 
 const cv=document.createElement('canvas'),neb=document.createElement('div');
 cv.id='space';neb.className='neb';document.body.prepend(neb,cv);
