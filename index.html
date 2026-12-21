@@ -63,14 +63,20 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .services li:hover{transform:translateY(-2px);border-color:#ffffff44}
 
 .rail-wrap{position:relative}
-.rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:transform .2s,border-color .2s,background .2s}
+.rail-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#0c0722d9;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 26px #00000080;transition:opacity .25s,transform .2s,border-color .2s,background .2s}
 .rail-arrow:hover{border-color:var(--t);color:var(--t);background:#17103de6;transform:translateY(-50%) scale(1.08)}
+.rail-arrow.is-hidden{opacity:0;pointer-events:none}
 .rail-arrow.prev{right:10px}
 .rail-arrow.next{left:10px}
 
-.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:22px 10px;mask-image:linear-gradient(90deg,transparent 0%,#00000066 4%,#000 10%,#000 90%,#00000066 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000066 4%,#000 10%,#000 90%,#00000066 96%,transparent 100%)}
-.pan-track{display:flex;gap:18px;will-change:transform;width:max-content;touch-action:pan-y}
-.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.92;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
+.pan-stage{position:relative;overflow:hidden;border-radius:18px;padding:22px 10px;transition:mask-image .25s,-webkit-mask-image .25s}
+.pan-stage.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.pan-stage.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 100%)}
+.pan-stage.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 93%,transparent 100%)}
+
+.pan-track{display:flex;gap:18px;will-change:transform;width:max-content;touch-action:pan-y;cursor:grab}
+.pan-track.dragging{cursor:grabbing}
+.card{flex:0 0 clamp(290px,27vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;position:relative;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s;backdrop-filter:blur(8px)}
 .card:hover{opacity:1;border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 22px 48px #7c5cff88;z-index:4;animation:cardBounce .46s cubic-bezier(.22,1,.36,1) forwards}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#ffffff30,transparent 70%)}
 .card:hover::after{opacity:1}
@@ -88,10 +94,13 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .meter{flex:0 0 min(240px,42vw);height:4px;border-radius:999px;background:#ffffff1a;overflow:hidden}
 .meter i{display:block;height:100%;width:28%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--t));transform:translateX(0);will-change:transform}
 
-.reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;mask-image:linear-gradient(90deg,transparent 0%,#00000066 3%,#000 8%,#000 92%,#00000066 97%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000066 3%,#000 8%,#000 92%,#00000066 97%,transparent 100%)}
+.reels-rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:18px 8px 18px;scrollbar-width:thin;scrollbar-color:#7c5cff66 transparent;transition:mask-image .25s,-webkit-mask-image .25s}
+.reels-rail.fade-both{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%)}
+.reels-rail.fade-start{mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 100%)}
+.reels-rail.fade-end{mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%)}
 .reels-rail::-webkit-scrollbar{height:6px}
 .reels-rail::-webkit-scrollbar-thumb{background:#7c5cff66;border-radius:999px}
-.reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;opacity:.92;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s}
+.reel-slide{flex:0 0 clamp(210px,21vw,260px);aspect-ratio:9/15;border-radius:18px;border:1px solid var(--line);background:linear-gradient(175deg,#1f154c99,#09051ae6);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:start;color:inherit;font:inherit;opacity:.94;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s,opacity .35s}
 .reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s}
 .reel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07041440 0%,#07041422 45%,#070414ea 100%)}
 .reel-slide>*{position:relative;z-index:1}
@@ -141,7 +150,7 @@ footer .btn{margin-inline:6px}
   <nav>
     <b><img class="nav-logo" src="./favicon.png" alt="Boda Logo" onerror="this.remove()">عبدالرحمن</b>
     <div class="nav-actions">
-      <button type="button" id="toggleStudio">+ إضافة فيديو</button>
+      <button type="button" id="toggleStudio" hidden>+ إضافة فيديو</button>
       <a href="#contact">تواصل معايا</a>
     </div>
   </nav>
@@ -191,7 +200,7 @@ footer .btn{margin-inline:6px}
     </div>
   </div>
   <div class="bar-wrap">
-    <div class="hint">حرّك الماوس أو استخدم السهمين على الفيديوهات للتنقل، واضغط على أي كارت للمشاهدة.</div>
+    <div class="hint">اسحب الشريط أو استخدم السهمين للتنقل، واضغط على أي كارت للمشاهدة.</div>
     <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
   </div>
 
@@ -207,7 +216,7 @@ footer .btn{margin-inline:6px}
 
   <section class="studio-panel" id="studio" aria-label="إدارة الفيديوهات">
     <div>
-      <h2 style="margin:0 0 6px">إضافة فيديو سريع</h2>
+      <h2 style="margin:0 0 6px">إضافة فيديو سريع (وضع الإدارة)</h2>
       <p style="margin:0">حط رابط يوتيوب أو الـ ID مباشرة، وهيظهر فوراً في الصفحة. وبعدين دوس نسخ JSON عشان تثبته في الكود.</p>
     </div>
     <form class="studio-form" id="addForm">
@@ -224,6 +233,7 @@ footer .btn{margin-inline:6px}
     <div class="studio-actions">
       <button class="btn ghost" type="button" id="copyJson">نسخ JSON للتثبيت</button>
       <button class="btn ghost" type="button" id="resetData">استرجاع الافتراضي</button>
+      <button class="btn ghost" type="button" id="lockStudio">قفل وضع الإدارة</button>
       <span class="studio-status" id="studioStatus"></span>
     </div>
     <textarea id="jsonOut" rows="4" readonly placeholder="هيظهر هنا JSON الجاهز للنسخ..."></textarea>
@@ -237,7 +247,8 @@ footer .btn{margin-inline:6px}
 </footer>
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
 <script>
-const STORAGE_KEY='abdo_portfolio_v6';
+const STORAGE_KEY='abdo_portfolio_v8';
+const STUDIO_KEY='BODA2026';
 const defaultVideos=[
  ['voXN3fWCQ8o','تجنيس اللاعبين في كأس العالم 2026','تحليل'],
  ['_pcvqvpJU4g','أفضل موبايلات 2026','تقنية'],
@@ -276,7 +287,42 @@ function loadData(){
 let state=loadData();
 
 const stage=document.getElementById('stage'),yt=document.getElementById('yt'),reelsEl=document.getElementById('reels'),podEl=document.getElementById('podcasts'),meterBar=document.getElementById('meterBar'),dlg=document.getElementById('dlg'),player=document.getElementById('player');
-const studio=document.getElementById('studio'),jsonOut=document.getElementById('jsonOut'),studioStatus=document.getElementById('studioStatus');
+const studio=document.getElementById('studio'),toggleStudioBtn=document.getElementById('toggleStudio'),jsonOut=document.getElementById('jsonOut'),studioStatus=document.getElementById('studioStatus');
+const ytPrev=document.getElementById('ytPrev'),ytNext=document.getElementById('ytNext'),reelsPrev=document.getElementById('reelsPrev'),reelsNext=document.getElementById('reelsNext');
+
+function isOwner(){
+  const q=new URLSearchParams(location.search).get('studio');
+  if(q===STUDIO_KEY){
+    try{sessionStorage.setItem('boda_owner','1')}catch(_){}
+    return true;
+  }
+  try{return sessionStorage.getItem('boda_owner')==='1'}catch(_){return false}
+}
+
+function syncOwnerUI(){
+  const owner=isOwner();
+  toggleStudioBtn.hidden=!owner;
+  if(!owner)studio.classList.remove('open');
+}
+syncOwnerUI();
+
+addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){
+    const pass=prompt('أدخل كود الإدارة:');
+    if(pass===STUDIO_KEY){
+      try{sessionStorage.setItem('boda_owner','1')}catch(_){}
+      syncOwnerUI();
+      studio.classList.add('open');
+      studio.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+  }
+});
+
+document.getElementById('lockStudio').onclick=()=>{
+  try{sessionStorage.removeItem('boda_owner')}catch(_){}
+  studio.classList.remove('open');
+  syncOwnerUI();
+};
 
 function extractId(raw){
   const s=String(raw||'').trim();
@@ -285,7 +331,9 @@ function extractId(raw){
   return m?m[1]:'';
 }
 
+let didDrag=false;
 function openVideo(id,title,isShort=false){
+  if(didDrag){didDrag=false;return;}
   dlg.classList.toggle('is-short',isShort);
   player.innerHTML=location.protocol.startsWith('http')
     ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay;fullscreen;encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${title}"></iframe>`
@@ -295,14 +343,20 @@ function openVideo(id,title,isShort=false){
 
 function bindCardTilt(){
   document.querySelectorAll('.card').forEach(el=>{
-    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverCard=true});
     el.addEventListener('pointermove',e=>{
       if(e.pointerType!=='mouse')return;
       const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%');
     });
-    el.addEventListener('pointerleave',()=>{hoverCard=false;el.style.transform=''});
   });
+}
+
+function applyFade(el,atStart,atEnd,hasOverflow){
+  el.classList.remove('fade-both','fade-start','fade-end');
+  if(!hasOverflow)return;
+  if(!atStart&&!atEnd)el.classList.add('fade-both');
+  else if(!atStart)el.classList.add('fade-start');
+  else if(!atEnd)el.classList.add('fade-end');
 }
 
 function render(){
@@ -342,6 +396,8 @@ function render(){
 
   jsonOut.value=JSON.stringify(state,null,2);
   bindCardTilt();
+  updateYtUI();
+  updateReelsUI();
 }
 
 function save(){
@@ -349,13 +405,15 @@ function save(){
   render();
 }
 
-document.getElementById('toggleStudio').onclick=()=>{
+toggleStudioBtn.onclick=()=>{
+  if(!isOwner())return;
   studio.classList.toggle('open');
   if(studio.classList.contains('open'))studio.scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 
 document.getElementById('addForm').onsubmit=e=>{
   e.preventDefault();
+  if(!isOwner())return;
   const kind=document.getElementById('kind').value;
   const id=extractId(document.getElementById('ytInput').value);
   const title=document.getElementById('titleInput').value.trim();
@@ -394,45 +452,57 @@ document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short')};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let targetRatio=.5,currentRatio=.5,hoverCard=false,dragging=false,dragStartX=0,dragStartRatio=.5;
+let ytOffset=0,dragging=false,dragStartX=0,dragStartOffset=0;
 
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function updatePan(){
-  const maxOffset=Math.max(0,yt.scrollWidth-stage.clientWidth);
-  if(maxOffset===0){yt.style.transform='translate3d(0,0,0)';return}
-  currentRatio+=(targetRatio-currentRatio)*.09;
-  const offset=(.5-currentRatio)*2*maxOffset;
-  yt.style.transform=`translate3d(${offset.toFixed(1)}px,0,0)`;
+function getYtMax(){return Math.max(0,yt.scrollWidth-stage.clientWidth)}
+
+function updateYtUI(){
+  const max=getYtMax();
+  ytOffset=clamp(ytOffset,-max,0);
+  yt.style.transform=`translate3d(${ytOffset.toFixed(1)}px,0,0)`;
+  const atStart=ytOffset>=-2;
+  const atEnd=max===0||ytOffset<=-max+2;
+  ytPrev.classList.toggle('is-hidden',atStart);
+  ytNext.classList.toggle('is-hidden',atEnd);
+  applyFade(stage,atStart,atEnd,max>0);
+  const ratio=max===0?0:Math.abs(ytOffset)/max;
   const meterMax=Math.max(0,meterBar.parentElement.clientWidth-meterBar.clientWidth);
-  meterBar.style.transform=`translateX(${(-currentRatio*meterMax).toFixed(1)}px)`;
-  if(!still)requestAnimationFrame(updatePan);
+  meterBar.style.transform=`translateX(${(-ratio*meterMax).toFixed(1)}px)`;
 }
 
-document.getElementById('ytPrev').onclick=()=>{targetRatio=clamp(targetRatio-0.35,0,1)};
-document.getElementById('ytNext').onclick=()=>{targetRatio=clamp(targetRatio+0.35,0,1)};
-document.getElementById('reelsPrev').onclick=()=>{reelsEl.scrollBy({left:320,behavior:'smooth'})};
-document.getElementById('reelsNext').onclick=()=>{reelsEl.scrollBy({left:-320,behavior:'smooth'})};
+function updateReelsUI(){
+  const max=Math.max(0,reelsEl.scrollWidth-reelsEl.clientWidth);
+  const cur=Math.abs(reelsEl.scrollLeft);
+  const atStart=cur<=4;
+  const atEnd=max===0||cur>=max-4;
+  reelsPrev.classList.toggle('is-hidden',atStart);
+  reelsNext.classList.toggle('is-hidden',atEnd);
+  applyFade(reelsEl,atStart,atEnd,max>0);
+}
 
-stage.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||hoverCard)return;
-  const r=stage.getBoundingClientRect();
-  targetRatio=clamp((e.clientX-r.left)/r.width,0,1);
-});
+ytPrev.onclick=()=>{ytOffset=clamp(ytOffset+420,-getYtMax(),0);updateYtUI()};
+ytNext.onclick=()=>{ytOffset=clamp(ytOffset-420,-getYtMax(),0);updateYtUI()};
+reelsPrev.onclick=()=>{reelsEl.scrollBy({left:340,behavior:'smooth'})};
+reelsNext.onclick=()=>{reelsEl.scrollBy({left:-340,behavior:'smooth'})};
+reelsEl.addEventListener('scroll',updateReelsUI,{passive:true});
+
 stage.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse')return;
-  dragging=true;dragStartX=e.clientX;dragStartRatio=targetRatio;
+  dragging=true;didDrag=false;dragStartX=e.clientX;dragStartOffset=ytOffset;
+  yt.classList.add('dragging');
 });
-stage.addEventListener('pointermove',e=>{
+addEventListener('pointermove',e=>{
   if(!dragging)return;
-  const maxOffset=Math.max(1,yt.scrollWidth-stage.clientWidth);
-  targetRatio=clamp(dragStartRatio-(e.clientX-dragStartX)/maxOffset,0,1);
+  const dx=e.clientX-dragStartX;
+  if(Math.abs(dx)>6)didDrag=true;
+  ytOffset=clamp(dragStartOffset+dx,-getYtMax(),0);
+  updateYtUI();
 });
-stage.addEventListener('pointerup',()=>dragging=false);
-stage.addEventListener('pointercancel',()=>dragging=false);
+addEventListener('pointerup',()=>{dragging=false;yt.classList.remove('dragging')});
+addEventListener('pointercancel',()=>{dragging=false;yt.classList.remove('dragging')});
 
-addEventListener('resize',()=>{if(still)updatePan()});
+addEventListener('resize',()=>{updateYtUI();updateReelsUI()});
 render();
-updatePan();
 
 const cv=document.createElement('canvas'),neb=document.createElement('div');
 cv.id='space';neb.className='neb';document.body.prepend(neb,cv);
