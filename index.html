@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title> عبدالرحمن | Video Editor & Creative Content Creator</title>
+<title>عبدالرحمن | Video Editor & Creative Content Creator</title>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070414;--panel:#150f33d9;--ink:#f5f2ff;--mute:#bcb3e3;--v:#7c5cff;--p:#ff4d8d;--t:#19d3c5;--a:#ffb020;--line:#ffffff1f}
@@ -159,7 +159,7 @@ h2::before{content:"";width:9px;height:9px;border-radius:3px;background:linear-g
 .pod-card .th span{background:#19d3c5d9;color:#051817;border-color:transparent}
 .soon-box{border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);background:linear-gradient(160deg,#1b134299,#0d082499);min-height:180px;font-size:.92rem}
 
-.brand-mark{font-size:1.35rem;letter-spacing:2px;direction:ltr}
+.brand-mark{font-size:1.35rem}
 .brand-mark span{color:var(--t)}
 .hero .badge{direction:ltr;letter-spacing:.5px}
 .reviews-intro{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
@@ -232,16 +232,46 @@ footer .btn{margin-inline:6px}
 .review-card::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(260px at var(--rx,50%) var(--ry,50%),#19d3c51c,transparent 70%);opacity:0;transition:opacity .25s}
 .review-card:hover::before{opacity:1}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-card::before,.tl-meta .live-dot::before{animation:none}}
+
+/* refined theme */
+:root{--bg:#0e1116;--panel:#171b23;--ink:#f3f1ec;--mute:#a7adba;--v:#465066;--p:#f2b441;--t:#f2b441;--line:#ffffff17}
+body{background:var(--bg);font-weight:400}
+h1{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+nav,.hero-card,.studio-panel,.studio-box,.login-dialog,.tl,.review-card,.soon-box{background:var(--panel);box-shadow:none}
+.hero{padding:56px 0 24px}h2{margin-top:56px}h2::before{display:none}
+.btn,.btn.alt{background:var(--p);color:#17120a;box-shadow:none;font-weight:700}
+.btn.ghost,.actions .btn.alt{background:transparent;color:var(--ink);border:1px solid #ffffff33}
+.badge,.stack i{background:transparent;border-color:var(--line);color:var(--mute)}
+.badge::before{box-shadow:none}
+.vid-frame,.hero-card::before,.card::after,.services li::after,.motion-rig{display:none}
+.card,.reel-slide,.pod-card{opacity:1}
+.card:hover,.card:focus-visible,.reel-slide:hover,.reel-slide:focus-visible,.pod-card:hover,.pod-card:focus-visible{animation:none;transform:translateY(-4px);box-shadow:0 14px 30px #0007;border-color:var(--p)}
+.card:hover .th img{transform:scale(1.04)}
+.th{background:#222835}
+.services li{border-inline-start-width:1px;border-inline-start-color:var(--line)!important}
+.review-avatar{background:var(--v);color:var(--ink)}
+.rail-arrow,.view-all-btn{background:var(--panel)}
+.scroll-progress i{background:var(--p);box-shadow:none}
+.studio-form input,.studio-form select,.login-dialog input,textarea{background:#0e1116}
+textarea{width:100%;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:10px}
+#manage{display:grid;gap:8px;max-height:380px;overflow:auto}
+.row{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:10px}
+.row img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.row span{flex:1;min-width:0}.row b{display:block;font-size:.88rem;font-weight:500}.row small{color:var(--mute)}
+.row .btn{padding:6px 14px}
+#editDlg label{display:grid;gap:4px;font-size:.82rem;color:var(--mute)}
+#edPrev{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:10px}
+#editDlg .login-btns{flex-wrap:wrap}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 <header>
   <nav>
-    <b class="brand-mark">BODA<span>.</span></b>
+    <b class="brand-mark">عبدالرحمن<span>.</span></b>
     <div class="nav-actions">
       <button type="button" id="loginBtn">تسجيل الدخول</button>
-      <button type="button" id="toggleStudio" hidden>+ وضع التعديل</button>
+      <button type="button" id="toggleStudio" hidden>لوحة التعديل</button>
       <a href="#reviews">التقييمات</a><a href="#contact">تواصل معايا</a>
     </div>
   </nav>
@@ -249,7 +279,7 @@ footer .btn{margin-inline:6px}
     <div>
       <div class="badge">مونتير فيديو وموشن جرافيك</div>
       <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
-      <p>بساعد البراندات وصنّاع المحتوى يحولوا الأفكار لفيديوهات جذابة. 3 سنين خبرة عملية في المونتاج والتصوير وصناعة محتوى السوشيال ميديا بإيقاع بصري مدروس.</p>
+      <p>بساعد البراندات وصناع المحتوى يحولوا الأفكار لفيديوهات جذابة. 3 سنين خبرة عملية في المونتاج والتصوير وصناعة محتوى السوشيال ميديا بإيقاع بصري مدروس.</p>
       <div class="actions">
         <a class="btn" href="#work">شوف شغلي</a>
         <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك</a>
@@ -339,6 +369,11 @@ footer .btn{margin-inline:6px}
 
   <section class="studio-panel" id="studio" aria-label="وضع التعديل وإدارة المحتوى">
     <div class="studio-box">
+      <h3>تعديل العناوين والصور المصغرة</h3>
+      <div id="manage"></div>
+    </div>
+
+    <div class="studio-box">
       <h3 style="margin:0 0 6px">إضافة فيديو جديد</h3>
       <form class="studio-form" id="addForm">
         <select id="kind" aria-label="نوع الفيديو">
@@ -370,6 +405,7 @@ footer .btn{margin-inline:6px}
 
     <div class="studio-actions">
       <button class="btn ghost" type="button" id="copyJson">نسخ JSON للتثبيت</button>
+      <button class="btn alt" type="button" id="exportSite">تنزيل الموقع بالتعديلات</button>
       <button class="btn ghost" type="button" id="resetData">استرجاع الافتراضي</button>
       <button class="btn ghost" type="button" id="lockStudio">تسجيل الخروج</button>
       <span class="studio-status" id="studioStatus"></span>
@@ -378,8 +414,8 @@ footer .btn{margin-inline:6px}
   </section>
 </main>
 <footer id="contact">
-  <h2>خلّي فكرتك تظهر بشكل يستحق</h2>
-  <p style="margin:0 auto 14px">BODA — Video Editing · Motion Graphics · Content Creation</p>
+  <h2>خلي فكرتك تظهر بشكل يستحق</h2>
+  <p style="margin:0 auto 14px">عبدالرحمن — Video Editing · Motion Graphics · Content Creation</p>
   <a class="btn alt" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني واتساب</a>
   <a class="btn" href="mailto:mosbahabdo6@gmail.com">ابعتلي إيميل</a>
   <p style="margin:16px auto 0"><a href="tel:01098418132" dir="ltr">01098418132</a><br>mosbahabdo6@gmail.com</p>
@@ -398,8 +434,26 @@ footer .btn{margin-inline:6px}
   </form>
 </dialog>
 
+<dialog class="login-dialog" id="editDlg" aria-labelledby="editTitle">
+  <h3 id="editTitle">تعديل الفيديو</h3>
+  <form id="editForm">
+    <img id="edPrev" alt="معاينة الصورة المصغرة">
+    <label>العنوان<input id="edName" required></label>
+    <label>التصنيف<input id="edTag"></label>
+    <label>صورة مصغرة من جهازك<input id="edFile" type="file" accept="image/*"></label>
+    <label>أو رابط صورة<input id="edUrl" type="url" dir="ltr"></label>
+    <div class="login-btns">
+      <button class="btn ghost" type="button" id="edDefault">صورة يوتيوب الأصلية</button>
+      <button class="btn ghost" type="button" id="edCancel">إلغاء</button>
+      <button class="btn alt" type="submit">حفظ</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="dlg"><div id="player"></div><button id="close" type="button">إغلاق</button></dialog>
+<script type="application/json" id="siteData">null</script>
 <script>
+const PRISTINE=document.documentElement.outerHTML;
 const STORAGE_KEY='abdo_portfolio_v14';
 const STUDIO_KEY='BODA2026';
 
@@ -425,7 +479,7 @@ const defaultPodcasts=[
  ['_LamsT4asMA','الشيخ علاء جابر: استغلال وقتك','بودكاست']
 ];
 const defaultReviews=[
- {name:'زياد فؤاد',type:'مونتاج يوتيوب',stars:5,comment:'الشغل كان منظم جدًا، والإيقاع سريع من غير زحمة مؤثرات. النتيجة طلعت مناسبة لهوية القناة وجذبت الانتباه من أول ثانية.'},
+ {name:'زياد فؤاد',type:'مونتاج يوتيوب',stars:5,comment:'الشغل كان منظم جدا، والإيقاع سريع من غير زحمة مؤثرات. النتيجة طلعت مناسبة لهوية القناة وجذبت الانتباه من أول ثانية.'},
  {name:'م. طارق المنصور',type:'فيديو إعلاني',stars:5,comment:'فهم الفكرة بسرعة واقترح معالجة بصرية أحسن من التصور الأول. التسليم كان بجودة ممتازة والتعديلات تمت بسلاسة.'},
  {name:'كريم حلمي',type:'بودكاست',stars:5,comment:'التقطيع ممتاز، والصوت والألوان متظبطين. أهم حاجة إن الفيديو حافظ على أسلوب المحتوى وفي نفس الوقت بقى أكثر احترافية.'},
  {name:'سارة العتيبي',type:'تصوير ومونتاج',stars:4,comment:'التواصل واضح والاهتمام بالتفاصيل ظاهر في كل لقطة. النتيجة النهائية طلعت متناسقة وجاهزة للنشر على المنصات.'}
@@ -433,9 +487,12 @@ const defaultReviews=[
 
 function loadData(){
   try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    let saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    const baked=JSON.parse(document.getElementById('siteData').textContent);
+    if(baked&&(!saved||(baked.savedAt||0)>(saved.savedAt||0)))saved=baked;
     if(saved&&Array.isArray(saved.videos)&&Array.isArray(saved.reels)){
       return {
+        savedAt:saved.savedAt||0,
         videos:saved.videos,
         reels:saved.reels,
         podcasts:Array.isArray(saved.podcasts)&&saved.podcasts.length?saved.podcasts:[...defaultPodcasts],
@@ -569,10 +626,10 @@ function renderReviews(){
 
 function render(){
   yt.innerHTML='';
-  state.videos.forEach(([id,title,tag])=>{
+  state.videos.forEach(([id,title,tag,thumb])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="${escapeHtml(thumb||ytThumb(id))}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'فيديو')}</em></div>`;
     const img=btn.querySelector('img');
     if(img)img.addEventListener('load',()=>requestAnimationFrame(updateYtUI),{once:true});
     btn.onclick=()=>openVideo(id,title,false);
@@ -584,17 +641,17 @@ function render(){
     const btn=document.createElement('button');
     btn.type='button';btn.className='reel-slide';
     const num=String(idx+1).padStart(2,'0');
-    btn.innerHTML=`<img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
+    btn.innerHTML=`<img src="${escapeHtml(r.thumb||ytThumb(r.id))}" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><div class="reel-top"><div class="reel-tag">REEL #${num}</div><div class="reel-play">▶</div></div><div><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.note||'Shorts')}</span></div>`;
     btn.onclick=()=>openVideo(r.id,r.title,true);
     reelsEl.append(btn);
   });
 
   podEl.innerHTML='';
   const podsToShow=podExpanded?state.podcasts:state.podcasts.slice(0,3);
-  podsToShow.forEach(([id,title,tag])=>{
+  podsToShow.forEach(([id,title,tag,thumb])=>{
     const btn=document.createElement('button');
     btn.type='button';btn.className='pod-card';
-    btn.innerHTML=`<div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
+    btn.innerHTML=`<div class="th"><img src="${escapeHtml(thumb||ytThumb(id))}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.remove()"><i class="vid-frame" aria-hidden="true"></i><span>▶</span></div><div class="meta"><b>${escapeHtml(title)}</b><em>${escapeHtml(tag||'بودكاست')}</em></div>`;
     btn.onclick=()=>openVideo(id,title,false);
     podEl.append(btn);
   });
@@ -602,18 +659,73 @@ function render(){
     for(let i=podsToShow.length;i<3;i++){
       const box=document.createElement('div');
       box.className='soon-box';
-      box.textContent='حلقة جديدة قريبًا';
+      box.textContent='حلقة جديدة قريبا';
       podEl.append(box);
     }
   }
   podAllBtn.hidden=state.podcasts.length<=3&&!podExpanded;
   podAllBtn.textContent=podExpanded?'إخفاء الزيادة':'عرض الكل';
 
+  renderManage();
   renderReviews();
   jsonOut.value=JSON.stringify(state,null,2);
   bindCardTilt();
   requestAnimationFrame(()=>{updateYtUI();updateReelsUI();});
 }
+
+function ytThumb(id){return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+const $=i=>document.getElementById(i);
+let editing=null,newThumb='';
+function renderManage(){
+  const box=$('manage');box.innerHTML='';
+  [['videos','يوتيوب'],['reels','ريلز'],['podcasts','بودكاست']].forEach(([list,label])=>{
+    state[list].forEach((v,i)=>{
+      const o=Array.isArray(v)?{id:v[0],title:v[1],tag:v[2],thumb:v[3]}:{...v,tag:v.note};
+      const row=document.createElement('div');row.className='row';
+      row.innerHTML=`<img src="${escapeHtml(o.thumb||ytThumb(o.id))}" alt="" loading="lazy"><span><b>${escapeHtml(o.title)}</b><small>${label}</small></span><button type="button" class="btn ghost">تعديل</button>`;
+      row.querySelector('button').onclick=()=>{
+        editing={list,i,id:o.id};newThumb=o.thumb||'';
+        $('editForm').reset();
+        $('edName').value=o.title;$('edTag').value=o.tag||'';
+        $('edPrev').src=o.thumb||ytThumb(o.id);
+        $('editDlg').showModal();
+      };
+      box.append(row);
+    });
+  });
+}
+function setThumb(t){newThumb=t;$('edPrev').src=t||ytThumb(editing.id)}
+$('edFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const k=Math.min(1,720/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    cv.width=img.width*k;cv.height=img.height*k;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    setThumb(cv.toDataURL('image/jpeg',.82));URL.revokeObjectURL(url);
+  };
+  img.src=url;
+};
+$('edUrl').onchange=e=>{if(e.target.value)setThumb(e.target.value.trim())};
+$('edDefault').onclick=()=>{$('edFile').value='';$('edUrl').value='';setThumb('')};
+$('edCancel').onclick=()=>$('editDlg').close();
+$('editForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!isOwner())return;
+  const {list,i,id}=editing,title=$('edName').value.trim(),tag=$('edTag').value.trim();
+  if(!title)return;
+  state[list][i]=list==='reels'?{id,title,note:tag,thumb:newThumb}:[id,title,tag,newThumb];
+  studioStatus.textContent=save()?'تم حفظ التعديل.':'مساحة المتصفح مليانة، نزل الموقع بالتعديلات قبل ما تقفل الصفحة.';
+  $('editDlg').close();
+};
+$('exportSite').onclick=()=>{
+  const json=JSON.stringify({...state,savedAt:Date.now()}).replace(/</g,'\\u003c');
+  const html='<!doctype html>\n'+PRISTINE.replace(/(<script type="application\/json" id="siteData">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  link.download='index.html';link.click();
+  studioStatus.textContent='تم تنزيل index.html، ارفعه مكان الملف القديم.';
+};
 
 ytAllBtn.onclick=()=>{
   ytExpanded=!ytExpanded;
@@ -630,8 +742,11 @@ reelsAllBtn.onclick=()=>{
 podAllBtn.onclick=()=>{podExpanded=!podExpanded;render()};
 
 function save(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}
+  state.savedAt=Date.now();
+  let ok=true;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){ok=false}
   render();
+  return ok;
 }
 
 toggleStudioBtn.onclick=()=>{
@@ -671,9 +786,10 @@ document.getElementById('copyJson').onclick=async()=>{
   catch(_){jsonOut.select();document.execCommand('copy');studioStatus.textContent='تم تحديد/نسخ JSON.';}
 };
 document.getElementById('resetData').onclick=()=>{
+  if(!confirm('هترجع كل البيانات للافتراضي، متأكد؟'))return;
   localStorage.removeItem(STORAGE_KEY);
   state={videos:[...defaultVideos],reels:[...defaultReels],podcasts:[...defaultPodcasts],reviews:[...defaultReviews]};
-  render();studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
+  save();studioStatus.textContent='تم استرجاع القائمة الافتراضية.';
 };
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclose=()=>{player.innerHTML='';dlg.classList.remove('is-short');};
@@ -714,29 +830,6 @@ reelsNext.onclick=()=>reelsEl.scrollBy({left:-340,behavior:'smooth'});
 reelsEl.addEventListener('scroll',updateReelsUI,{passive:true});
 addEventListener('resize',()=>{updateYtUI();updateReelsUI()});
 render();
-
-const cv=document.createElement('canvas'),neb=document.createElement('div');
-cv.id='space';neb.className='neb';document.body.prepend(neb,cv);
-const c=cv.getContext('2d');let W,H,px=0,py=0,mouse=null;
-const stars=Array.from({length:innerWidth<720?100:240},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1,t:Math.random()*6}));
-const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
-function draw(ms){
-  c.clearRect(0,0,W,H);
-  px+=((mouse?mouse.x/W-.5:0)-px)*.05;py+=((mouse?mouse.y/H-.5:0)-py)*.05;
-  neb.style.transform=`translate(${px*-50}px,${py*-50}px)`;
-  for(const s of stars){
-    const x=((s.x*W-px*s.z*120)%W+W)%W,y=((s.y*H-py*s.z*120-ms*.006*s.z)%H+H)%H;
-    c.globalAlpha=.4+.6*Math.abs(Math.sin(ms/900+s.t));
-    c.fillStyle='#fff';c.beginPath();c.arc(x,y,s.z*1.7,0,7);c.fill();
-  }
-  if(!still)requestAnimationFrame(draw);
-}
-size();addEventListener('resize',()=>{size();if(still)draw(0)});
-if(still)draw(0);else{
-  requestAnimationFrame(draw);
-  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse={x:e.clientX,y:e.clientY}});
-  document.documentElement.addEventListener('pointerleave',()=>mouse=null);
-}
 
 const scrollBar=document.getElementById('scrollBar');
 function updateScrollProgress(){
