@@ -500,7 +500,7 @@ body:has(#studio.open){overflow:hidden}
 .mg-tabs button.on{border-color:var(--p);color:var(--ink);font-weight:700}
 .mg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.mg-grid[hidden]{display:none}
 @media(max-width:720px){.mg-grid{grid-template-columns:1fr 1fr}}
-</style></head>
+</style><style>.new-cat{width:100%;margin-top:8px;font:inherit;color:var(--ink);background:#0e1116;border:1px solid var(--p);border-radius:10px;padding:10px 12px}.new-cat[hidden]{display:none}</style></head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 <header>
@@ -937,6 +937,15 @@ function getCats(){
   if(!state.cats.some(c=>c.k==='other'))state.cats.push({k:'other',n:'منوعات'});
   return state.cats;
 }
+function pickCat(id){
+  const el=document.getElementById(id);
+  if(el.value!=='__new')return el.value;
+  const name=el.newBox.value.trim(),list=getCats();
+  if(!name)return 'other';
+  let c=list.find(x=>x.n===name);
+  if(!c){c={k:'c'+Date.now(),n:name};list.splice(list.findIndex(x=>x.k==='other'),0,c)}
+  return c.k;
+}
 function renderCatEditor(){
   const box=document.getElementById('manageCats');box.innerHTML='';
   const done=msg=>{studioStatus.textContent=save()?msg:'مساحة المتصفح مليانة، نزل الموقع قبل ما تقفل الصفحة.'};
@@ -970,8 +979,14 @@ function render(){
   const catNames=Object.fromEntries([['all','الكل'],...cats.map(c=>[c.k,c.n])]);
   const order=['all',...cats.map(c=>c.k)];
   ['catInput','edCat'].forEach(i=>{const el=document.getElementById(i),v=el.value;
-    el.innerHTML=cats.map(c=>`<option value="${escapeHtml(c.k)}">${escapeHtml(c.n)}</option>`).join('');
-    el.value=catNames[v]&&v!=='all'?v:'other';});
+    el.innerHTML=cats.map(c=>`<option value="${escapeHtml(c.k)}">${escapeHtml(c.n)}</option>`).join('')+'<option value="__new">➕ اكتب قسم جديد…</option>';
+    el.value=catNames[v]&&v!=='all'?v:'other';
+    let box=el.newBox;
+    if(!box){
+      box=el.newBox=document.createElement('input');box.id=i+'New';box.placeholder='اسم القسم الجديد';box.className='new-cat';
+      el.after(box);el.addEventListener('change',()=>{box.hidden=el.value!=='__new';if(!box.hidden)box.focus()});
+    }
+    box.hidden=true;box.value='';});
   renderCatEditor();
   window.applyTexts&&window.applyTexts();
   const catTabs=document.getElementById('reelCats'),cur=catNames[catTabs.dataset.cur]?catTabs.dataset.cur:'all';
@@ -1050,7 +1065,7 @@ function renderManage(){
       row.querySelector('button').onclick=()=>{
         editing={list,i,id:o.id};newThumb=o.thumb||'';
         $('editForm').reset();
-        $('edName').value=o.title;$('edList').value=list;$('edCat').value=o.cat||'other';$('edShape').value=(list==='ads'?o.short:list==='reels')?'1':'0';syncEd();$('edLink').value=o.id;$('edTag').value=o.tag||'';
+        $('edName').value=o.title;$('edList').value=list;$('edCat').value=o.cat||'other';$('edCat').newBox.hidden=true;$('edCat').newBox.value='';$('edShape').value=(list==='ads'?o.short:list==='reels')?'1':'0';syncEd();$('edLink').value=o.id;$('edTag').value=o.tag||'';
         $('edPrev').src=o.thumb||ytThumb(o.id);
         $('editDlg').showModal();
       };
@@ -1109,7 +1124,7 @@ $('editForm').onsubmit=e=>{
   if(!title)return;
   const to=$('edList').value,nid=extractId($('edLink').value.trim());
   if(!nid){alert('رابط يوتيوب مش صحيح');return}
-  const item=to==='reels'?{id:nid,title,note:tag,thumb:newThumb,cat:$('edCat').value}:to==='ads'?{id:nid,title,note:tag,thumb:newThumb,short:$('edShape').value==='1'}:[nid,title,tag,newThumb];
+  const item=to==='reels'?{id:nid,title,note:tag,thumb:newThumb,cat:pickCat('edCat')}:to==='ads'?{id:nid,title,note:tag,thumb:newThumb,short:$('edShape').value==='1'}:[nid,title,tag,newThumb];
   if(to===list)state[list][i]=item;else{state[list].splice(i,1);state[to].unshift(item)}
   studioStatus.textContent=save()?'تم حفظ التعديل.':'مساحة المتصفح مليانة، نزل الموقع بالتعديلات قبل ما تقفل الصفحة.';
   $('editDlg').close();
@@ -1159,7 +1174,7 @@ document.getElementById('addForm').onsubmit=e=>{
   const title=document.getElementById('titleInput').value.trim();
   const tag=document.getElementById('tagInput').value.trim();
   if(!id){studioStatus.textContent='تأكد من رابط يوتيوب أو الـ ID (11 حرف).';return;}
-  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts',cat:$('catInput').value});
+  if(kind==='short')state.reels.unshift({id,title,note:tag||'Shorts',cat:pickCat('catInput')});
   else if(kind==='ad')state.ads.unshift({id,title,note:tag||'إعلان',short:$('shapeInput').value==='1'});
   else if(kind==='podcast')state.podcasts.unshift([id,title,tag||'بودكاست']);
   else state.videos.unshift([id,title,tag||'مونتاج']);
