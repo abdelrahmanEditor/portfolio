@@ -437,6 +437,7 @@ nav{background:none!important;border:0!important;box-shadow:none!important;backd
 nav{position:static!important}
 @media(max-width:960px){.reveal{opacity:1!important;transform:none!important}}
 @media(max-width:720px){.hero .tl{display:none!important}}
+#editDlg select,#editDlg input{width:100%}#editDlg{max-height:90vh;overflow:auto}#manage .row{flex-wrap:wrap}#manage .row .btn{padding:6px 14px}#manage .del{color:#ff7a85}
 </style>
 </head>
 <body>
@@ -568,7 +569,7 @@ nav{position:static!important}
 
   <section class="studio-panel" id="studio" aria-label="وضع التعديل وإدارة المحتوى">
     <div class="studio-box">
-      <h3>تعديل العناوين والصور المصغرة</h3>
+      <h3>تعديل ونقل وحذف الفيديوهات</h3>
       <div id="manage"></div>
     </div>
 
@@ -640,6 +641,8 @@ nav{position:static!important}
   <h3 id="editTitle">تعديل الفيديو</h3>
   <form id="editForm">
     <img id="edPrev" alt="معاينة الصورة المصغرة">
+    <label>مكان العرض<select id="edList"><option value="videos">فيديوهات يوتيوب (بالعرض)</option><option value="reels">ريلز وشورتس (بالطول)</option><option value="podcasts">بودكاست</option></select></label>
+    <label>رابط يوتيوب أو ID<input id="edLink" dir="ltr" required></label>
     <label>العنوان<input id="edName" required></label>
     <label>التصنيف<input id="edTag"></label>
     <label>صورة مصغرة من جهازك<input id="edFile" type="file" accept="image/*"></label>
@@ -698,7 +701,7 @@ function loadData(){
         restored:saved.restored,
         videos:saved.videos,
         reels:saved.reels,
-        podcasts:Array.isArray(saved.podcasts)&&saved.podcasts.length?saved.podcasts:[...defaultPodcasts],
+        podcasts:Array.isArray(saved.podcasts)?saved.podcasts:[...defaultPodcasts],
         reviews:Array.isArray(saved.reviews)?saved.reviews:[...defaultReviews]
       };
     }
@@ -892,13 +895,18 @@ function renderManage(){
     state[list].forEach((v,i)=>{
       const o=Array.isArray(v)?{id:v[0],title:v[1],tag:v[2],thumb:v[3]}:{...v,tag:v.note};
       const row=document.createElement('div');row.className='row';
-      row.innerHTML=`<img src="${escapeHtml(o.thumb||ytThumb(o.id))}" alt="" loading="lazy"><span><b>${escapeHtml(o.title)}</b><small>${label}</small></span><button type="button" class="btn ghost">تعديل</button>`;
+      row.innerHTML=`<img src="${escapeHtml(o.thumb||ytThumb(o.id))}" alt="" loading="lazy"><span><b>${escapeHtml(o.title)}</b><small>${label}</small></span><button type="button" class="btn ghost">تعديل</button><button type="button" class="btn ghost del">حذف</button>`;
       row.querySelector('button').onclick=()=>{
         editing={list,i,id:o.id};newThumb=o.thumb||'';
         $('editForm').reset();
-        $('edName').value=o.title;$('edTag').value=o.tag||'';
+        $('edName').value=o.title;$('edList').value=list;$('edLink').value=o.id;$('edTag').value=o.tag||'';
         $('edPrev').src=o.thumb||ytThumb(o.id);
         $('editDlg').showModal();
+      };
+      row.querySelector('.del').onclick=()=>{
+        if(!isOwner()||!confirm('تمسح الفيديو ده؟ '+o.title))return;
+        state[list].splice(i,1);
+        studioStatus.textContent=save()?'تم حذف الفيديو.':'مساحة المتصفح مليانة، نزل الموقع قبل ما تقفل الصفحة.';
       };
       box.append(row);
     });
@@ -936,7 +944,10 @@ $('editForm').onsubmit=e=>{
   if(!isOwner())return;
   const {list,i,id}=editing,title=$('edName').value.trim(),tag=$('edTag').value.trim();
   if(!title)return;
-  state[list][i]=list==='reels'?{id,title,note:tag,thumb:newThumb}:[id,title,tag,newThumb];
+  const to=$('edList').value,nid=extractId($('edLink').value.trim());
+  if(!nid){alert('رابط يوتيوب مش صحيح');return}
+  const item=to==='reels'?{id:nid,title,note:tag,thumb:newThumb}:[nid,title,tag,newThumb];
+  if(to===list)state[list][i]=item;else{state[list].splice(i,1);state[to].unshift(item)}
   studioStatus.textContent=save()?'تم حفظ التعديل.':'مساحة المتصفح مليانة، نزل الموقع بالتعديلات قبل ما تقفل الصفحة.';
   $('editDlg').close();
 };
